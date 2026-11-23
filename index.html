@@ -28,7 +28,8 @@
     appleProviderToken: "",     // optional: App Store Connect provider token (pt) for App Analytics campaign links
     supabaseUrl: "https://dqktzcvdbbyuafcxltyh.supabase.co",
     supabaseKey: "sb_publishable_99HTHdZyGj89Zjtb59R0qA_W6KiEzxE", // public, insert-only via RLS
-    funnelVersion: "web-1.0.0"
+    youngerHookDays: 30,        // the X in the ?hook=younger headline "Look 5 years younger in X days"
+    funnelVersion: "web-1.1.0"
   }, window.CLARA_CONFIG || {});
   </script>
   <style>
@@ -317,6 +318,12 @@ a.store-btn { text-decoration: none; }
 
   const QUIZ = ["q-skin", "q-concerns", "q-age", "q-sens", "q-routine", "q-water", "q-goal"];
   const DEFAULTS = { skin: "Combination", concerns: ["Dullness", "Texture"], age: "25-34", sens: "sometimes", routine: "basic", water: "About 1 liter", goal: "All of the above" };
+  // Extra hook variants (?hook=<key>); default and original hooks above are unchanged.
+  HOOKS.younger = {
+    kicker: "Your glow-up, tracked",
+    h: 'Look 5 years younger in <span class="accent">' + (parseInt((window.CLARA_CONFIG || {}).youngerHookDays, 10) || 30) + " days.</span>",
+    p: "Your personalised glow routine, tracked by AI skin scans. Results vary. Cosmetic guidance, not medical advice."
+  };
 
   // ---------------------------------------------------------------------
   // Attribution + session (sessionStorage, survives reloads in the tab)

@@ -19,7 +19,7 @@ css = '\n'.join(l for l in css.split('\n') if not l.startswith(('.demo-note','.s
 head = pathlib.Path('src/head.html').read_text()
 out = (head + css + '\n' + pathlib.Path('src/extra.css').read_text() + '  </style>\n</head>\n<body>\n  <div id="shell" aria-live="polite"></div>\n'
        '  <noscript><p style="padding:24px;font-family:system-ui">Clara’s skin quiz needs JavaScript. <a href="https://apps.apple.com/app/id6769718922">Get Clara on the App Store</a>.</p></noscript>\n'
-       '  <script>\n(function () {\n  "use strict";\n' + partA + '\n\n' + hooks + '\n\n' + pathlib.Path('src/app.js').read_text() + '\n' + helpers + '\n\n' + loader + '\n\n' + pathlib.Path('src/screens.js').read_text())
+       '  <script>\n(function () {\n  "use strict";\n' + partA + '\n\n' + hooks + '\n' + pathlib.Path('src/hooks-extra.js').read_text() + '\n' + pathlib.Path('src/app.js').read_text() + '\n' + helpers + '\n\n' + loader + '\n\n' + pathlib.Path('src/screens.js').read_text())
 for bad in ['mock', 'Mock', 'demo', 'Demo', 'Placeholder', 'TBD', 'selfieScreen', 'checkoutSheet']:
     hits = [l.strip()[:100] for l in out.split('\n') if bad in l]
     if hits: print('WARN', bad, hits)

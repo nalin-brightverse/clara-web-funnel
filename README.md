@@ -2,7 +2,7 @@
 
 Single static page (`index.html`, no build step, ~60 KB, no external requests unless pixels are configured) that runs Clara's skin quiz and hands users off to the App Store to start the 3-day free trial in the iOS app.
 
-Flow: landing (hook via `?hook=glow|acne|routine`) → 7-question quiz → "building your plan" loader → plan preview (scores locked until the in-app selfie scan) → email capture (stored) → paywall with iOS prices → CTA opens the App Store / AppsFlyer OneLink. Nothing is charged on the web.
+Flow: landing (hook via `?hook=glow|acne|routine|younger`; the `younger` headline day count is `youngerHookDays` in the config) → 7-question quiz → "building your plan" loader → plan preview (scores locked until the in-app selfie scan) → email capture (stored) → paywall with iOS prices → CTA opens the App Store / AppsFlyer OneLink. Nothing is charged on the web.
 
 ## Configure (top of `index.html`, `window.CLARA_CONFIG`)
 
@@ -11,6 +11,7 @@ Flow: landing (hook via `?hook=glow|acne|routine`) → 7-question quiz → "buil
 | `tiktokPixelId` | TikTok Pixel ID | TikTok pixel not loaded |
 | `metaPixelId` | Meta Pixel ID | Meta pixel not loaded |
 | `oneLinkTemplateId` | AppsFlyer OneLink template id (`https://clara.onelink.me/<id>`) | CTA goes straight to the App Store |
+| `youngerHookDays` | X in the `?hook=younger` headline "Look 5 years younger in X days" (default 30) | 30 |
 | `appleProviderToken` | optional App Store Connect provider token (`pt`) | no `pt`/`ct` campaign params on the App Store link |
 
 Prices are the app's paywall fallbacks ($49.00/yr, $6.99/wk, 3-day trial). Update `PRICES` in `index.html` if App Store Connect differs.
