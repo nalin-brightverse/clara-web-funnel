@@ -11,7 +11,7 @@ Flow: landing (hook via `?hook=glow|acne|routine|younger`; the `younger` headlin
 | `tiktokPixelId` | TikTok Pixel ID | TikTok pixel not loaded |
 | `metaPixelId` | Meta Pixel ID | Meta pixel not loaded |
 | `oneLinkTemplateId` | AppsFlyer OneLink template id (`https://clara.onelink.me/<id>`) | CTA goes straight to the App Store |
-| `youngerHookDays` | X in the `?hook=younger` headline "Look 5 years younger in X days" (default 30) | 30 |
+| `youngerHookDays` | X in the `?hook=younger` headline "Look 5 years younger in X days" (set to 27) | 30 |
 | `appleProviderToken` | optional App Store Connect provider token (`pt`) | no `pt`/`ct` campaign params on the App Store link |
 
 Prices are the app's paywall fallbacks ($49.00/yr, $6.99/wk, 3-day trial). Update `PRICES` in `index.html` if App Store Connect differs.
