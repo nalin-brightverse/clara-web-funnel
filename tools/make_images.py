@@ -34,5 +34,6 @@ with sync_playwright() as p:
 <div style="position:absolute;right:40px;top:40px;width:520px;height:550px;display:flex;align-items:center;justify-content:center">{scan.replace('class="scan"', 'class="scan" style="height:540px;max-height:none;max-width:none"')}</div></div>'''
     og = og.replace('class="scanbar"', 'class="scanbar" style="animation:none;transform:translateY(-20px)"')
     shot(og, 1200, 630, "og-image.png")
+    from PIL import Image; Image.open(ROOT / "og-image.png").convert("RGB").save(ROOT / "og-image.jpg", quality=88, optimize=True, progressive=True)
     b.close()
 print("images ok")
