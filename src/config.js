@@ -1,5 +1,5 @@
 /* =====================================================================
-   CLARA FUNNEL CONFIG
+   FUNNEL CONFIG (Rate My Skin)
    The only block you normally edit. Empty strings switch a feature off:
    pixels don't load and the CTA falls back to the plain App Store link.
    After editing, run `python3 build.py` and commit.
