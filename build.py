@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Clara web funnel (Dark Glow).
+"""Build the Rate My Skin web funnel (Dark Glow).
 
 src/config.js   window.CLARA_CONFIG, inlined into index.html
 src/data.js     icons, quiz content, prices
@@ -20,7 +20,7 @@ SITE_URL = "https://nalin-brightverse.github.io/clara-web-funnel/"
 cfg = (SRC / "config.js").read_text()
 VERSION = re.search(r'funnelVersion:\s*"([^"]+)"', cfg).group(1)
 DAYS = re.search(r'hookDays:\s*(\d+)', cfg).group(1)
-js = ('/*! Clara web funnel ' + VERSION + ' */\n(function () {\n  "use strict";\n' +
+js = ('/*! Rate My Skin web funnel ' + VERSION + ' */\n(function () {\n  "use strict";\n' +
       (SRC / "data.js").read_text() + "\n" + (SRC / "tracking.js").read_text() + "\n" + (SRC / "ui.js").read_text() + "})();\n")
 css = (SRC / "styles.css").read_text()
 
@@ -39,7 +39,7 @@ for page in ["index.html", "privacy.html"]:
     (ROOT / page).write_text(out)
 
 (ROOT / "site.webmanifest").write_text(json.dumps({
-    "name": "Clara: AI Skin analyser", "short_name": "Clara", "start_url": "./", "display": "standalone",
+    "name": "Rate My Skin: AI Skin Analyser", "short_name": "Rate My Skin", "start_url": "./", "display": "standalone",
     "background_color": "#170D16", "theme_color": "#170D16",
     "icons": [{"src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=2) + "\n")
 for bad in ["mock", "Mock", "demo", "Demo", "Placeholder", "TBD", "Reminder", "reminder"]:

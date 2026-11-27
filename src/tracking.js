@@ -67,9 +67,9 @@
       referrer: ATTR.referrer || null, page_url: location.href.slice(0, 1000) }, attrCols());
     sbInsert("clara_funnel_events", row);
     // Ad pixels
-    const content = { content_id: "clara_premium", content_type: "product", content_name: "Clara skin quiz" };
+    const content = { content_id: "clara_premium", content_type: "product", content_name: "Rate My Skin quiz" };
     switch (event) {
-      case "landing_view": tt("ViewContent", content, eventId); fb("track", "ViewContent", { content_name: "Clara skin quiz", content_ids: ["clara_premium"], content_type: "product" }, eventId); break;
+      case "landing_view": tt("ViewContent", content, eventId); fb("track", "ViewContent", { content_name: "Rate My Skin quiz", content_ids: ["clara_premium"], content_type: "product" }, eventId); break;
       case "quiz_start": tt("QuizStart", {}, eventId); fb("trackCustom", "QuizStart", {}, eventId); break;
       case "plan_view": tt("QuizComplete", {}, eventId); fb("trackCustom", "QuizComplete", {}, eventId); break;
       case "paywall_view": tt("PaywallView", {}, eventId); fb("trackCustom", "PaywallView", {}, eventId); break;

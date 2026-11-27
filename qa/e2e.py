@@ -13,7 +13,9 @@ camp = "qa_test_" + str(int(time.time()))
 q = f"utm_source=qa_test&utm_medium=paid&utm_campaign={camp}&utm_content=adset1&utm_term=ad9&ttclid=TTCLID_QA123&fbclid=FBCLID_QA456" + (f"&hook={a.hook}" if a.hook else "")
 url = a.base + ("&" if "?" in a.base else "?") + q
 res = {"campaign": camp, "viewport": "1280x800" if a.desktop else "390x844", "supabase": [], "console_errors": [], "page_errors": [], "bad_responses": [], "failed_requests": []}
-P = lambda n: f"{a.shots}/{a.prefix}{n}.png"
+P0 = lambda n: f"{a.shots}/{a.prefix}{n}.png"
+res["clara_hits"] = []
+BRAND_JS = "() => [document.title, document.body.innerText, ...[...document.querySelectorAll('meta[content]')].map(m => m.content), ...[...document.querySelectorAll('[alt],[aria-label],[title]')].map(e => (e.getAttribute('alt')||'') + (e.getAttribute('aria-label')||'') + (e.getAttribute('title')||''))].join('\\n')"
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
     if a.desktop:
@@ -30,6 +32,11 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: res["page_errors"].append(str(e)))
     pg.on("response", lambda r: (res["supabase"].append([r.url.split("/rest/v1/")[1], r.status]) if "/rest/v1/" in r.url else None, res["bad_responses"].append([r.status, r.url]) if r.status >= 400 else None))
     pg.on("requestfailed", lambda r: None if ("apps.apple.com" in r.url or "onelink.me" in r.url) else res["failed_requests"].append([r.failure, r.url]))
+    def P(n, page=None):
+        t = (page or pg).evaluate(BRAND_JS)
+        t = t.replace("clara-web-funnel", "")  # repo URL path is intentionally unchanged
+        if "clara" in t.lower(): res["clara_hits"].append([n, [l for l in t.split("\n") if "clara" in l.lower()][:5]])
+        return P0(n)
     pg.goto(url, wait_until="networkidle"); pg.wait_for_timeout(500)
     res["title"] = pg.title(); res["h1"] = pg.inner_text("h1").replace("\n", " ")
     pg.screenshot(path=P("landing"))
@@ -65,7 +72,9 @@ with sync_playwright() as p:
     pr = ctx.new_page(); pr.on("console", lambda m: res["console_errors"].append("privacy: " + m.text) if m.type == "error" else None)
     pr.on("response", lambda r: res["bad_responses"].append([r.status, r.url]) if r.status >= 400 else None)
     resp = pr.goto(a.base.split("?")[0] + "privacy.html", wait_until="networkidle"); res["privacy_status"] = resp.status
-    pr.screenshot(path=P("privacy")); pr.close()
+    pr.screenshot(path=P("privacy", pr)); pr.close()
+    mf = ctx.request.get(a.base.split("?")[0] + "site.webmanifest"); res["manifest_status"] = mf.status
+    if "clara" in mf.text().lower(): res["clara_hits"].append(["manifest", mf.text()])
     b.close()
 res["cta_params"] = {k: v[0] for k, v in parse_qs(urlparse(res["cta_href"]).query).items()}
 from collections import Counter

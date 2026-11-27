@@ -26,7 +26,7 @@ with sync_playwright() as p:
     shot(f'<div style="width:32px;height:32px">{logo.replace("<svg ", "<svg width=32 height=32 ", 1)}</div>', 32, 32, "favicon-32.png")
     og = f'''<div style="position:relative;width:1200px;height:630px;overflow:hidden;background:#170D16;font-family:Sora,sans-serif;color:#FFF7F4">
 <div style="position:absolute;inset:0;background:radial-gradient(620px 520px at 78% 40%,rgba(217,119,87,.42),transparent 70%),radial-gradient(520px 420px at 6% 100%,rgba(140,60,110,.42),transparent 70%)"></div>
-<div style="position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:14px;font-size:30px;font-weight:600"><span class="logo" style="width:48px;height:48px;border-radius:13px">{logo}</span>Clara</div>
+<div style="position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:14px;font-size:30px;font-weight:600"><span class="logo" style="width:48px;height:48px;border-radius:13px">{logo}</span>Rate My Skin</div>
 <div style="position:absolute;left:72px;top:178px;width:640px"><div class="mono" style="font-size:18px;color:#FFB38F">// AI skin scan</div>
 <div style="font-size:66px;line-height:1.05;font-weight:700;letter-spacing:-.03em;margin-top:18px">Look 5 years younger in <span class="grad">{days} days</span></div>
 <div style="font-size:23px;line-height:1.45;color:#B79A93;margin-top:20px;width:560px">Your personalised glow routine, tracked by AI skin scans. Results vary.</div></div>

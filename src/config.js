@@ -27,9 +27,9 @@ window.CLARA_CONFIG = Object.assign({
   hooks: {
     younger: { headline: "Look 5 years younger in *{days} days*", sub: "Your personalised glow routine, tracked by AI skin scans. Results vary." },
     glow:    { headline: "Your glow-up, tracked in *{days} days*", sub: "A personalised glow routine, with AI skin scans to track your progress. Results vary." },
-    acne:    { headline: "Stop guessing. *Start with your skin.*", sub: "Answer 7 quick questions and see the focus areas and routine basics Clara would start you on." },
+    acne:    { headline: "Stop guessing. *Start with your skin.*", sub: "Answer 7 quick questions and see the focus areas and routine basics Rate My Skin would start you on." },
     routine: { headline: "A skincare routine *built around you.*", sub: "1-minute quiz, then a personal AM/PM glow plan. No 12-step routines, no random product buying." }
   },
 
-  funnelVersion: "web-2.0.0"
+  funnelVersion: "web-2.1.0"
 }, window.CLARA_CONFIG || {});

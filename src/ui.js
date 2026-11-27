@@ -1,7 +1,7 @@
   // ---------------------------------------------------------------------
   // Building blocks
   // ---------------------------------------------------------------------
-  function brand() { return '<div class="brand"><span class="logo">' + LOGO + "</span><span>Clara</span></div>"; }
+  function brand() { return '<div class="brand"><span class="logo">' + LOGO + "</span><span>Rate My Skin</span></div>"; }
   function topBar(o) {
     o = o || {};
     const left = o.back ? '<button class="icon-btn" type="button" data-act="back" aria-label="Back">' + BACK + "</button>" : brand();
@@ -129,24 +129,24 @@
       '<p class="mono kicker">// Your skin plan</p><h2 class="h2">Your personal glow plan is ready</h2>' +
       '<p class="sub">Based on your answers: ' + esc((a.skin || "").toLowerCase()) + " skin, focusing on " + esc(a.concerns.join(" & ").toLowerCase()) + ".</p>" +
       '<section class="card glass score">' + ring(76, 31, 6, 0.62, '<span class="lockbig">' + LOCK + "</span>") +
-      '<div><p class="mono kicker sm">Results preview</p><h3>Glow Score: locked</h3><p class="sub sm">Your score, tier and cosmetic skin age come from your first selfie scan in the Clara app.</p></div></section>' +
+      '<div><p class="mono kicker sm">Results preview</p><h3>Glow Score: locked</h3><p class="sub sm">Your score, tier and cosmetic skin age come from your first selfie scan in the Rate My Skin app.</p></div></section>' +
       '<section class="card glass"><h3>Your 6 glow metrics</h3><p class="sub sm">Measured from your selfie scan in the app.</p>' + lockedBars(METRICS.map(function (m) { return [m[1], fm.indexOf(m[0]) >= 0]; })) + "</section>" +
       '<section class="card glass"><h3>Top focus areas</h3>' + concerns + "</section>" +
-      '<section class="card glass"><h3>Your AM / PM glow routine</h3><p class="sub sm">Gentle basics first. Your full plan unlocks in Clara.</p>' +
+      '<section class="card glass"><h3>Your AM / PM glow routine</h3><p class="sub sm">Gentle basics first. Your full plan unlocks in Rate My Skin.</p>' +
       '<div class="routine"><div><h4 class="mono">AM</h4><ul>' + li(r.am) + '</ul></div><div><h4 class="mono">PM</h4><ul>' + li(r.pm) + "</ul></div></div></section>" +
       '<section class="card glass"><h3>Your 6-week glow-up</h3><p class="sub sm">Illustrative example, not a prediction. The app tracks your real score scan by scan.</p>' + progressChart() + "</section>" +
-      '<p class="disclaimer">AI-generated cosmetic suggestions, not medical advice. Clara is an AI glow coach, not a digital doctor. For irritation, pain, sudden changes or medical concerns, consult a qualified professional.</p>' +
+      '<p class="disclaimer">AI-generated cosmetic suggestions, not medical advice. Rate My Skin is an AI glow coach, not a digital doctor. For irritation, pain, sudden changes or medical concerns, consult a qualified professional.</p>' +
       "</main>" + cta("Save my skin plan", "to-email");
   }
 
   function emailScreen() {
     return topBar({ back: true, mid: brand() }) + '<main class="scroll">' +
       '<p class="mono kicker">// Save your plan</p><h2 class="h2">Where should we save your plan?</h2>' +
-      '<p class="sub">We’ll keep your quiz answers with your email. Use the same email when you sign up in Clara.</p>' +
+      '<p class="sub">We’ll keep your quiz answers with your email. Use the same email when you sign up in Rate My Skin.</p>' +
       '<form data-form="email" novalidate><input class="input' + (state.emailError ? " err" : "") + '" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" value="' + esc(state.email) + '" data-act="email" aria-label="Email address"></form>' +
       (state.emailError ? '<p class="err-text">Please enter a valid email.</p>' : "") +
-      '<div class="perks"><div><i></i>Your quiz answers, saved</div><div><i></i>Skincare tips from Clara, now and then</div><div><i></i>No spam. Unsubscribe anytime</div></div>' +
-      '<p class="privacy">By continuing you agree that Clara stores your email and quiz answers to send you your plan and occasional Clara emails. We never sell your data. <a href="privacy.html">Privacy notice</a></p>' +
+      '<div class="perks"><div><i></i>Your quiz answers, saved</div><div><i></i>Skincare tips from Rate My Skin, now and then</div><div><i></i>No spam. Unsubscribe anytime</div></div>' +
+      '<p class="privacy">By continuing you agree that Rate My Skin stores your email and quiz answers to send you your plan and occasional Rate My Skin emails. We never sell your data. <a href="privacy.html">Privacy notice</a></p>' +
       "</main>" + cta(state.saving ? "Saving…" : "Save my plan", "save-email", { disabled: state.saving });
   }
 
@@ -160,19 +160,19 @@
     };
     return topBar({ back: true, mid: brand() }) + '<main class="scroll">' +
       '<section class="card glass score">' + ring(72, 30, 6, 0.66, '<span class="lockbig">' + LOCK + "</span>", "glow") +
-      '<div><p class="mono kicker sm">Clara Premium</p><h3 class="big">Unlock your full skin report</h3><p class="sub sm">Glow Score, cosmetic skin age, full routine and progress tracking.</p></div>' +
+      '<div><p class="mono kicker sm">Rate My Skin Premium</p><h3 class="big">Unlock your full skin report</h3><p class="sub sm">Glow Score, cosmetic skin age, full routine and progress tracking.</p></div>' +
       '<div class="pv-bars">' + lockedBars([["Hydration"], ["Texture"], ["Tone"]]) + "</div></section>" +
       '<div class="plans">' + plan("annual", "Yearly", TRIAL_DAYS + "-day free trial · $" + A.price.toFixed(0) + "/yr", (A.price / 52).toFixed(2), "Save " + savePct + "%") +
       plan("weekly", "Weekly", TRIAL_DAYS + "-day free trial · billed weekly", W.price.toFixed(2)) + "</div>" +
       '<div class="tl"><span class="mono hi">Today</span> $0 · full access <span class="tl-line"></span><span class="mono hi">Day ' + TRIAL_DAYS + "</span> trial ends</div>" +
       '<div class="feats">' + ["Unlimited AI skin scans", "AM / PM routine", "Glow Score tracking", "Cancel anytime"].map(function (t) { return "<div><i></i>" + t + "</div>"; }).join("") + "</div>" +
-      '<div class="card glass note"><span class="note-ico">' + APPLE + '</span><div><b>Billed securely by Apple</b><p>You start the trial inside the Clara app with your Apple ID. Nothing is charged on this page. Cancel anytime in Settings › Apple ID › Subscriptions.</p></div></div>' +
+      '<div class="card glass note"><span class="note-ico">' + APPLE + '</span><div><b>Billed securely by Apple</b><p>You start the trial inside the Rate My Skin app with your Apple ID. Nothing is charged on this page. Cancel anytime in Settings › Apple ID › Subscriptions.</p></div></div>' +
       '<div class="faq"><h3>Questions</h3>' +
-      '<details><summary>When will I be charged?</summary><p>Never on this page. You start the ' + TRIAL_DAYS + '-day free trial inside the Clara app, and Apple only bills when the trial ends if you keep it. Free trial is for eligible new subscribers.</p></details>' +
+      '<details><summary>When will I be charged?</summary><p>Never on this page. You start the ' + TRIAL_DAYS + '-day free trial inside the Rate My Skin app, and Apple only bills when the trial ends if you keep it. Free trial is for eligible new subscribers.</p></details>' +
       '<details><summary>Can I cancel anytime?</summary><p>Yes. Cancel at least 24 hours before renewal in Settings › Apple ID › Subscriptions and you won’t be charged again.</p></details>' +
-      '<details><summary>How do I get started?</summary><p>Tap the button below to open Clara on the App Store. Download it, start your free trial, then take your first selfie scan.</p></details>' +
-      '<details><summary>Is Clara a medical tool?</summary><p>No. Clara gives AI-generated cosmetic suggestions, not medical advice or diagnosis. For skin concerns, consult a qualified professional.</p></details></div>' +
-      '<p class="legal">Prices in USD. Apple shows the final price in your currency before you confirm. Clara is available on iPhone.</p>' +
+      '<details><summary>How do I get started?</summary><p>Tap the button below to open Rate My Skin on the App Store. Download it, start your free trial, then take your first selfie scan.</p></details>' +
+      '<details><summary>Is Rate My Skin a medical tool?</summary><p>No. Rate My Skin gives AI-generated cosmetic suggestions, not medical advice or diagnosis. For skin concerns, consult a qualified professional.</p></details></div>' +
+      '<p class="legal">Prices in USD. Apple shows the final price in your currency before you confirm. Rate My Skin is available on iPhone.</p>' +
       "</main>" + cta("Start my " + TRIAL_DAYS + "-day free trial", "start-trial", { fine: "No charge today · then " + (on === "annual" ? "$49.00/year" : "$6.99/week") + " · Cancel anytime in App Store settings · <a href=\"privacy.html\">Privacy</a>" });
   }
 
@@ -181,10 +181,10 @@
     return topBar({ back: true, mid: brand() }) + '<main class="scroll center-top">' +
       ring(96, 40, 6, 1, '<span class="okbig">' + TICK + "</span>", "glow") +
       '<h2 class="h2">Your plan is saved.<br><span class="grad">Opening the App Store…</span></h2>' +
-      '<p class="sub">Start your ' + TRIAL_DAYS + '-day free trial in the Clara app.</p>' +
-      '<div class="steps">' + ["Download Clara from the App Store", "Start your free trial in the app", "Take your first selfie scan"].map(function (t, i) { return '<div class="glass"><b class="mono">0' + (i + 1) + "</b>" + t + "</div>"; }).join("") + "</div>" +
+      '<p class="sub">Start your ' + TRIAL_DAYS + '-day free trial in the Rate My Skin app.</p>' +
+      '<div class="steps">' + ["Download Rate My Skin from the App Store", "Start your free trial in the app", "Take your first selfie scan"].map(function (t, i) { return '<div class="glass"><b class="mono">0' + (i + 1) + "</b>" + t + "</div>"; }).join("") + "</div>" +
       "</main>" + '<div class="cta"><a class="store-btn" id="store-link" href="' + esc(url) + '" data-act="store-link">' + APPLE +
-      '<span><small>Download on the</small>App Store</span></a><p class="fine">iPhone · Clara: AI Skin analyser</p></div>';
+      '<span><small>Download on the</small>App Store</span></a><p class="fine">iPhone · Rate My Skin: AI Skin Analyser</p></div>';
   }
 
   // ---------------------------------------------------------------------

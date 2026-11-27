@@ -1,8 +1,10 @@
-# Clara web-to-app funnel · Dark Glow (web-2.0.0)
+# Rate My Skin web-to-app funnel · Dark Glow (web-2.1.0)
+
+Public brand: **Rate My Skin**. Internal identifiers (repo name, `window.CLARA_CONFIG`, Supabase `clara_funnel_*` tables) keep the old codename.
 
 Live: https://nalin-brightverse.github.io/clara-web-funnel/
 
-Static, dependency-free funnel (GitHub Pages) for Clara: AI Skin analyser. Landing → 7-question skin quiz → "building your plan" analysis → plan preview (scores locked until the in-app selfie scan) → email capture (stored) → paywall with the iOS prices ($49.00/yr, $6.99/wk, 3-day free trial) → App Store / AppsFlyer OneLink hand-off. Nothing is charged on the web; the trial starts in the app and Apple bills it.
+Static, dependency-free funnel (GitHub Pages) for Rate My Skin (iOS app id 6769718922). Landing → 7-question skin quiz → "building your plan" analysis → plan preview (scores locked until the in-app selfie scan) → email capture (stored) → paywall with the iOS prices ($49.00/yr, $6.99/wk, 3-day free trial) → App Store / AppsFlyer OneLink hand-off. Nothing is charged on the web; the trial starts in the app and Apple bills it.
 
 ## Project layout
 

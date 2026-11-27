@@ -1,6 +1,6 @@
 {
-  "name": "Clara: AI Skin analyser",
-  "short_name": "Clara",
+  "name": "Rate My Skin: AI Skin Analyser",
+  "short_name": "Rate My Skin",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#170D16",
