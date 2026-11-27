@@ -47,7 +47,7 @@
       method: "POST", keepalive: true,
       headers: { apikey: CFG.supabaseKey, "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify(row)
-    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+    }).then(function (r) { return r.text().then(function () { return r.ok; }, function () { return r.ok; }); }).catch(function () { return false; });
   }
   function attrCols() {
     return { hook: state.hook, utm_source: ATTR.utm_source || null, utm_medium: ATTR.utm_medium || null, utm_campaign: ATTR.utm_campaign || null,
@@ -115,13 +115,28 @@
   }
 
   // ---------------------------------------------------------------------
+  // Hooks: ?hook=<key> (kept for the session), else CLARA_CONFIG.defaultHook
+  // ---------------------------------------------------------------------
+  const HOOKS = CFG.hooks || {};
+  function pickHook() {
+    const want = [params.get("hook"), ATTR.hook, CFG.defaultHook, "younger"];
+    for (let i = 0; i < want.length; i++) if (want[i] && HOOKS[want[i]]) return want[i];
+    return Object.keys(HOOKS)[0] || "younger";
+  }
+  function hookCopy(key) {
+    const h = HOOKS[key] || { headline: "Look 5 years younger in *{days} days*", sub: "" };
+    const days = parseInt(CFG.hookDays, 10) || 27;
+    const fill = function (t) { return esc(String(t || "").replace(/\{days\}/g, days)); };
+    return { headline: fill(h.headline).replace(/\*([^*]+)\*/g, '<span class="grad">$1</span>'), sub: fill(h.sub) };
+  }
+
+  // ---------------------------------------------------------------------
   // State
   // ---------------------------------------------------------------------
   const state = {
     screen: "landing",
-    hook: HOOKS[params.get("hook") || ATTR.hook] ? (params.get("hook") || ATTR.hook) : "glow",
+    hook: pickHook(),
     answers: { skin: null, concerns: [], age: null, sens: null, routine: null, water: null, goal: null },
     plan: "annual", email: "", emailError: false, saving: false, loadingStep: 0, events: []
   };
-  let loadTimer = null;
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }

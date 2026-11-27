@@ -3,722 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#D97757">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#170D16">
   <meta name="robots" content="noindex, nofollow">
-  <title>Clara: AI Skin analyser · Find out what your skin needs</title>
-  <meta name="description" content="Take a 1-minute skin quiz and get your personal glow plan from Clara.">
-  <meta property="og:title" content="Clara: AI Skin analyser">
-  <meta property="og:description" content="Take a 1-minute skin quiz and get your personal glow plan.">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="version" content="web-2.0.0">
+  <title>Clara · Look 5 years younger in 27 days</title>
+  <meta name="description" content="Take Clara’s 1-minute skin quiz and get a personalised glow routine, tracked by AI skin scans. Results vary. 3-day free trial on iPhone.">
+  <link rel="canonical" href="https://nalin-brightverse.github.io/clara-web-funnel/">
+  <!-- Social previews (WhatsApp, iMessage, Slack, X, Facebook, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clara: AI Skin analyser">
+  <meta property="og:url" content="https://nalin-brightverse.github.io/clara-web-funnel/">
+  <meta property="og:title" content="Look 5 years younger in 27 days · Clara">
+  <meta property="og:description" content="Your personalised glow routine, tracked by AI skin scans. Take the 1-minute skin quiz. Results vary.">
+  <meta property="og:image" content="https://nalin-brightverse.github.io/clara-web-funnel/og-image.png?v=web-2.0.0">
+  <meta property="og:image:secure_url" content="https://nalin-brightverse.github.io/clara-web-funnel/og-image.png?v=web-2.0.0">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Clara Dark Glow AI face scan with the headline Look 5 years younger in 27 days">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Look 5 years younger in 27 days · Clara">
+  <meta name="twitter:description" content="Your personalised glow routine, tracked by AI skin scans. Results vary.">
+  <meta name="twitter:image" content="https://nalin-brightverse.github.io/clara-web-funnel/og-image.png?v=web-2.0.0">
+  <meta name="apple-itunes-app" content="app-id=6769718922">
+  <meta name="apple-mobile-web-app-title" content="Clara">
+  <link rel="icon" href="favicon.svg?v=web-2.0.0" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png?v=web-2.0.0" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=web-2.0.0" sizes="180x180">
+  <link rel="manifest" href="site.webmanifest?v=web-2.0.0">
+  <link rel="preload" href="assets/fonts/sora-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://dqktzcvdbbyuafcxltyh.supabase.co" crossorigin>
+  <link rel="stylesheet" href="assets/app.37fe20a674.css">
   <script>
-  /* =====================================================================
-     CLARA FUNNEL CONFIG: edit these values, everything else reads from here.
-     Empty strings switch a feature off (pixels no-op, CTA falls back to the
-     plain App Store link).
-     ===================================================================== */
-  window.CLARA_CONFIG = Object.assign({
-    tiktokPixelId: "",          // TikTok Ads Manager > Assets > Events > Web > Pixel ID (e.g. "C0XXXXXXXXXXXXXXXX")
-    metaPixelId: "",            // Meta Events Manager > Data sources > Pixel ID (digits)
-    oneLinkTemplateId: "",      // AppsFlyer OneLink template id, the 4-char path in https://clara.onelink.me/<id>
-    oneLinkDomain: "clara.onelink.me",
-    oneLinkPid: "web_funnel",   // AppsFlyer media source for web-funnel clicks
-    appStoreUrl: "https://apps.apple.com/app/id6769718922",
-    appleProviderToken: "",     // optional: App Store Connect provider token (pt) for App Analytics campaign links
-    supabaseUrl: "https://dqktzcvdbbyuafcxltyh.supabase.co",
-    supabaseKey: "sb_publishable_99HTHdZyGj89Zjtb59R0qA_W6KiEzxE", // public, insert-only via RLS
-    youngerHookDays: 27,        // the X in the ?hook=younger headline "Look 5 years younger in X days"
-    funnelVersion: "web-1.1.0"
-  }, window.CLARA_CONFIG || {});
+/* =====================================================================
+   CLARA FUNNEL CONFIG
+   The only block you normally edit. Empty strings switch a feature off:
+   pixels don't load and the CTA falls back to the plain App Store link.
+   After editing, run `python3 build.py` and commit.
+   ===================================================================== */
+window.CLARA_CONFIG = Object.assign({
+  /* --- Ad pixels ---------------------------------------------------- */
+  tiktokPixelId: "",          // TikTok Ads Manager > Assets > Events > Web events > Pixel ID
+  metaPixelId: "",            // Meta Events Manager > Data sources > Pixel ID (digits only)
+
+  /* --- App hand-off ------------------------------------------------- */
+  oneLinkTemplateId: "",      // AppsFlyer OneLink template id: https://clara.onelink.me/<id>
+  oneLinkDomain: "clara.onelink.me",
+  oneLinkPid: "web_funnel",   // AppsFlyer media source for web-funnel clicks
+  appStoreUrl: "https://apps.apple.com/app/id6769718922",
+  appleProviderToken: "",     // optional App Store Connect provider token (pt) for App Analytics campaign links
+
+  /* --- First-party analytics (Supabase brightverse-tracking) ---------- */
+  supabaseUrl: "https://dqktzcvdbbyuafcxltyh.supabase.co",
+  supabaseKey: "sb_publishable_99HTHdZyGj89Zjtb59R0qA_W6KiEzxE", // public key; tables are insert-only via RLS
+
+  /* --- Landing hooks (?hook=<key>) ----------------------------------- */
+  // {days} is replaced with hookDays; *text* is rendered in the glow accent.
+  hookDays: 27,
+  defaultHook: "younger",     // used when the URL has no valid ?hook=
+  hooks: {
+    younger: { headline: "Look 5 years younger in *{days} days*", sub: "Your personalised glow routine, tracked by AI skin scans. Results vary." },
+    glow:    { headline: "Your glow-up, tracked in *{days} days*", sub: "A personalised glow routine, with AI skin scans to track your progress. Results vary." },
+    acne:    { headline: "Stop guessing. *Start with your skin.*", sub: "Answer 7 quick questions and see the focus areas and routine basics Clara would start you on." },
+    routine: { headline: "A skincare routine *built around you.*", sub: "1-minute quiz, then a personal AM/PM glow plan. No 12-step routines, no random product buying." }
+  },
+
+  funnelVersion: "web-2.0.0"
+}, window.CLARA_CONFIG || {});
   </script>
-  <style>
-:root {
-  /* Brand tokens copied from rate-my-skin lib/theme/colors.ts */
-  --peach: #D97757;
-  --peach-dark: #B95E40;
-  --lavender: #F2C8BA;
-  --mint: #F6D7CE;
-  --ink: #2E211D;
-  --smoke: #7F655C;
-  --mist: #FFF7F4;
-  --white: #FFFFFF;
-  --border: rgba(217,119,87,0.2);
-  --line: #F0E2DC;
-  --grad: linear-gradient(135deg, #D97757 0%, #D97757 55%, #F2C8BA 100%);
-  --shadow: 0 14px 32px rgba(217,119,87,0.16);
-  --radius: 22px;
-  --header-h: 56px;
-  /* App uses the iOS system font (AppText weights 600/700/900) */
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; background: var(--mist); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
-button, input { font-family: inherit; }
-button { border: 0; background: none; cursor: pointer; color: inherit; }
-img, svg { display: block; max-width: 100%; }
-button:focus-visible, input:focus-visible { outline: 3px solid rgba(217,119,87,0.55); outline-offset: 2px; }
-body { display: flex; justify-content: center; align-items: stretch; }
-#shell { width: 100%; max-width: 430px; height: 100dvh; min-height: 100dvh; background: var(--white); position: relative; display: flex; flex-direction: column; overflow: hidden; }
-@media (min-width: 480px) {
-  body { align-items: center; min-height: 100vh; padding: 32px 16px; background: radial-gradient(circle at 15% 0%, rgba(217,119,87,0.20), transparent 42%), radial-gradient(circle at 90% 100%, rgba(242,200,186,0.5), transparent 45%), #FBEFEA; }
-  #shell { width: 390px; max-width: 390px; height: 844px; min-height: 844px; border-radius: 36px; box-shadow: 0 30px 80px rgba(46,33,29,0.16), 0 0 0 1px rgba(46,33,29,0.05); }
-}
-.header { height: var(--header-h); padding: 0 8px 0 4px; display: flex; align-items: center; gap: 4px; flex-shrink: 0; background: transparent; z-index: 5; }
-.icon-btn { width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; flex-shrink: 0; }
-.icon-btn:active { background: var(--mist); }
-.header-brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 16px; margin-right: auto; padding-left: 12px; }
-.mark { width: 30px; height: 30px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 10px rgba(217,119,87,0.22); }
-.mark svg { width: 30px; height: 30px; }
-.progress-wrap { flex: 1; height: 9px; background: var(--mist); border-radius: 99px; overflow: hidden; margin: 0 8px; }
-.progress-bar { height: 100%; width: 0; background: var(--peach); border-radius: 99px; transition: width 280ms ease; }
-.header-spacer { width: 44px; height: 44px; flex-shrink: 0; }
-.screen { flex: 1; display: flex; flex-direction: column; min-height: 0; position: relative; }
-.scroll { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 6px 22px 18px; }
-.sticky-cta { flex-shrink: 0; padding: 12px 22px calc(16px + env(safe-area-inset-bottom, 0px)); background: rgba(255,255,255,0.96); border-top: 1px solid var(--line); }
-h1, .h1 { font-size: 32px; line-height: 1.12; letter-spacing: -0.02em; font-weight: 900; color: var(--ink); }
-.h2 { font-size: 27px; line-height: 1.16; letter-spacing: -0.02em; font-weight: 900; }
-.lede { margin-top: 10px; font-size: 16px; line-height: 1.45; color: var(--smoke); font-weight: 600; }
-.accent { color: var(--peach); }
-.kicker { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 900; color: var(--peach); margin-bottom: 8px; }
-.btn { width: 100%; min-height: 58px; border-radius: 29px; background: var(--grad); color: #fff; font-size: 18px; font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 12px 24px rgba(217,119,87,0.28); }
-.btn:active { transform: scale(0.985); }
-.btn:disabled { opacity: 0.45; box-shadow: none; cursor: not-allowed; }
-.btn.light { background: #fff; color: var(--ink); border: 1.5px solid var(--line); box-shadow: none; }
-.link-btn { display: block; width: 100%; margin-top: 10px; text-align: center; font-size: 15px; font-weight: 800; color: var(--smoke); min-height: 36px; }
-.fine { margin-top: 10px; text-align: center; font-size: 12px; line-height: 1.4; color: var(--smoke); font-weight: 600; }
-.choices { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
-.choice { width: 100%; min-height: 66px; text-align: left; border: 1.5px solid var(--line); border-radius: var(--radius); padding: 12px 14px; background: #fff; display: flex; align-items: center; gap: 14px; transition: border-color 160ms, background 160ms, transform 160ms; }
-.choice:active { transform: scale(0.99); }
-.choice.is-on { border: 2px solid var(--peach); background: var(--mist); }
-.choice-ico { width: 44px; height: 44px; border-radius: 22px; flex-shrink: 0; background: var(--mist); display: grid; place-items: center; font-size: 22px; }
-.choice.is-on .choice-ico { background: #fff; }
-.choice b { display: block; font-size: 16px; font-weight: 900; }
-.choice .sub { display: block; margin-top: 2px; font-size: 13px; color: var(--smoke); font-weight: 600; }
-.choice .chk { margin-left: auto; width: 24px; height: 24px; border-radius: 12px; border: 1.5px solid var(--line); flex-shrink: 0; display: grid; place-items: center; }
-.choice.is-on .chk { background: var(--peach); border-color: var(--peach); }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
-.grid2 .choice { flex-direction: column; align-items: flex-start; gap: 8px; min-height: 104px; position: relative; }
-.grid2 .choice .chk { position: absolute; top: 12px; right: 12px; }
-.step-title { padding-top: 8px; }
-/* landing */
-.hero { flex: 1; display: flex; flex-direction: column; padding: 4px 22px 0; min-height: 0; overflow: hidden; background: linear-gradient(180deg, #fff 0%, var(--mist) 50%, #F7D8CE 100%); }
-.hero h1 { font-size: 34px; }
-.face-stage { position: relative; margin: 16px auto 0; width: 236px; height: 262px; flex-shrink: 0; }
-.face-card { position: absolute; inset: 0; border-radius: 34px; background: linear-gradient(160deg, #FFE9E1, #F5CDBE); overflow: hidden; box-shadow: var(--shadow); border: 5px solid rgba(255,255,255,.9); }
-.scan-frame { position: absolute; inset: 22px 34px 30px; border-radius: 100px; border: 2px dashed rgba(255,255,255,.95); }
-.scan-line { position: absolute; left: 30px; right: 30px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, #fff, transparent); top: 40%; animation: scan 2.6s ease-in-out infinite; }
-@keyframes scan { 0%,100% { top: 18%; } 50% { top: 78%; } }
-.float-pill { position: absolute; background: #fff; border-radius: 99px; padding: 8px 12px; font-size: 12px; font-weight: 900; box-shadow: 0 8px 20px rgba(46,33,29,.12); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-.dot { width: 8px; height: 8px; border-radius: 99px; background: var(--peach); }
-.trust { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; padding: 14px 0 10px; }
-.trust span { font-size: 12px; font-weight: 800; color: var(--smoke); background: rgba(255,255,255,.85); border-radius: 99px; padding: 6px 10px; }
-.disclaim-row { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--smoke); margin-top: 10px; }
-/* selfie */
-/* loader */
-.center-screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 28px; text-align: center; }
-.ring-wrap { position: relative; width: 150px; height: 150px; margin-bottom: 22px; }
-.ring-wrap svg { width: 150px; height: 150px; transform: rotate(-90deg); }
-.ring-pct { position: absolute; inset: 0; display: grid; place-items: center; font-size: 34px; font-weight: 900; }
-.load-list { margin-top: 22px; display: grid; gap: 12px; text-align: left; width: 100%; max-width: 290px; }
-.load-item { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: var(--smoke); }
-.load-item .st { width: 22px; height: 22px; border-radius: 11px; border: 2px solid var(--line); display: grid; place-items: center; flex-shrink: 0; }
-.load-item.done { color: var(--ink); }
-.load-item.done .st { background: var(--peach); border-color: var(--peach); }
-.load-item.now .st { border-color: var(--peach); border-top-color: transparent; animation: spin .8s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-/* results */
-.card { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 16px; margin-top: 14px; box-shadow: 0 6px 18px rgba(217,119,87,0.07); }
-.card h3 { font-size: 16px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
-.card .sub { font-size: 13px; color: var(--smoke); font-weight: 600; margin-top: 4px; line-height: 1.4; }
-.score-card { display: flex; gap: 16px; align-items: center; background: linear-gradient(150deg, #fff, var(--mist)); }
-.score-ring { position: relative; width: 104px; height: 104px; flex-shrink: 0; }
-.score-ring svg { width: 104px; height: 104px; transform: rotate(-90deg); }
-.score-ring .val { position: absolute; inset: 0; display: grid; place-items: center; font-size: 34px; font-weight: 900; filter: blur(7px); user-select: none; }
-.lock { position: absolute; inset: 0; display: grid; place-items: center; }
-.lock span { width: 34px; height: 34px; border-radius: 17px; background: #fff; display: grid; place-items: center; box-shadow: 0 4px 10px rgba(46,33,29,.15); }
-.blur { filter: blur(5px); user-select: none; }
-.metric { display: grid; grid-template-columns: 92px 1fr 36px; align-items: center; gap: 10px; margin-top: 10px; font-size: 14px; font-weight: 800; }
-.bar { height: 8px; background: var(--mist); border-radius: 99px; overflow: hidden; }
-.bar i { display: block; height: 100%; background: var(--grad); border-radius: 99px; }
-.tag-focus { font-size: 10px; font-weight: 900; color: var(--peach); background: var(--mist); border-radius: 99px; padding: 2px 6px; margin-left: 4px; }
-.concern { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); }
-.concern:first-of-type { border-top: 0; }
-.concern .ci { width: 36px; height: 36px; border-radius: 18px; background: var(--mist); display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
-.concern b { font-size: 15px; font-weight: 900; }
-.concern p { font-size: 13px; color: var(--smoke); font-weight: 600; margin-top: 2px; line-height: 1.35; }
-.routine { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-.routine .col { background: var(--mist); border-radius: 16px; padding: 12px; }
-.routine .col h4 { font-size: 13px; font-weight: 900; margin-bottom: 6px; }
-.routine li { list-style: none; font-size: 13px; font-weight: 700; padding: 5px 0; display: flex; gap: 6px; line-height: 1.3; }
-.routine li em { font-style: normal; color: var(--peach); font-weight: 900; }
-.locked-row { color: var(--smoke); }
-.chart { margin-top: 10px; }
-.disclaimer { margin-top: 14px; font-size: 11.5px; color: var(--smoke); line-height: 1.45; font-weight: 600; }
-/* email */
-.input { width: 100%; min-height: 60px; border-radius: 22px; border: 1.5px solid var(--line); padding: 0 18px; font-size: 17px; font-weight: 700; color: var(--ink); background: #fff; margin-top: 22px; }
-.input:focus { border-color: var(--peach); outline: none; }
-.input.err { border-color: #C0392B; }
-.err-text { color: #C0392B; font-size: 13px; font-weight: 700; margin-top: 8px; }
-.check-row { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 13px; color: var(--smoke); font-weight: 600; line-height: 1.4; }
-.perks { margin-top: 18px; display: grid; gap: 10px; }
-.perks div { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; }
-.perks i { font-style: normal; width: 30px; height: 30px; border-radius: 15px; background: var(--mist); display: grid; place-items: center; color: var(--peach); }
-/* paywall */
-.plans { display: grid; gap: 10px; margin-top: 18px; }
-.plan { position: relative; width: 100%; text-align: left; border: 1.5px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: #fff; display: flex; gap: 12px; align-items: center; }
-.plan.is-on { border: 2px solid var(--peach); background: var(--mist); }
-.radio { width: 22px; height: 22px; border-radius: 11px; border: 2px solid var(--lavender); display: grid; place-items: center; flex-shrink: 0; }
-.plan.is-on .radio { border-color: var(--peach); }
-.radio i { width: 12px; height: 12px; border-radius: 6px; background: var(--peach); }
-.plan h3 { font-size: 17px; font-weight: 900; }
-.plan .ps { font-size: 13px; color: var(--smoke); font-weight: 700; margin-top: 2px; }
-.plan .pr { margin-left: auto; text-align: right; }
-.plan .pr b { display: block; font-size: 20px; font-weight: 900; color: var(--peach); }
-.plan .pr span { font-size: 11px; font-weight: 800; color: var(--smoke); }
-.badge { position: absolute; top: -10px; right: 14px; background: var(--peach); color: #fff; font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 99px; }
-.save { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 900; color: var(--peach-dark); background: #fff; border: 1px solid var(--border); border-radius: 99px; padding: 2px 8px; }
-.timeline { margin-top: 18px; }
-.tl-item { display: flex; gap: 12px; }
-.tl-rail { display: flex; flex-direction: column; align-items: center; width: 22px; }
-.tl-dot { width: 22px; height: 22px; border-radius: 11px; background: var(--peach); display: grid; place-items: center; color: #fff; font-size: 12px; }
-.tl-dot.soft { background: var(--mist); border: 2px solid var(--lavender); }
-.tl-line { flex: 1; width: 3px; background: var(--lavender); min-height: 22px; }
-.tl-item h4 { font-size: 15px; font-weight: 900; }
-.tl-item p { font-size: 13px; color: var(--smoke); font-weight: 600; margin: 2px 0 14px; line-height: 1.4; }
-.features { margin-top: 16px; display: grid; gap: 9px; }
-.features div { display: flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 800; }
-.features i { font-style: normal; color: var(--peach); }
-.faq { margin-top: 18px; }
-.faq h3 { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
-.faq details { border-top: 1px solid var(--line); padding: 12px 0; }
-.faq summary { font-size: 15px; font-weight: 800; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
-.faq summary::after { content: "+"; color: var(--peach); font-weight: 900; }
-.faq details[open] summary::after { content: "–"; }
-.faq details p { font-size: 13.5px; color: var(--smoke); font-weight: 600; line-height: 1.5; margin-top: 8px; }
-/* sheet */
-/* success */
-.ok-circle { width: 84px; height: 84px; border-radius: 42px; background: var(--mist); display: grid; place-items: center; margin: 22px auto 16px; box-shadow: 0 0 0 10px rgba(217,119,87,0.08); }
-.store-btn { width: 100%; height: 58px; border-radius: 16px; background: #000; color: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; font-size: 19px; }
-.steps { margin-top: 18px; text-align: left; display: grid; gap: 10px; }
-.steps div { display: flex; gap: 12px; align-items: center; background: var(--mist); border-radius: 16px; padding: 12px 14px; font-size: 14px; font-weight: 700; }
-.steps b { width: 26px; height: 26px; border-radius: 13px; background: var(--peach); color: #fff; display: grid; place-items: center; font-size: 13px; flex-shrink: 0; }
-.hint { font-size: 12px; color: var(--smoke); font-weight: 700; }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-/* production additions */
-.fine a, .privacy a, .legal a { color: var(--peach-dark); font-weight: 800; text-decoration: underline; }
-.privacy { margin-top: 14px; font-size: 12.5px; line-height: 1.45; color: var(--smoke); font-weight: 600; }
-.legal { margin-top: 12px; font-size: 11.5px; line-height: 1.45; color: var(--smoke); font-weight: 600; text-align: center; }
-.apple-note { margin-top: 14px; display: flex; gap: 12px; align-items: flex-start; background: var(--mist); border-radius: 18px; padding: 14px; font-size: 13px; line-height: 1.45; font-weight: 600; color: var(--smoke); }
-.apple-note b { color: var(--ink); display: block; font-size: 14px; font-weight: 900; margin-bottom: 2px; }
-a.store-btn { text-decoration: none; }
-.metric .lk { display: grid; place-items: center; }
-.score-ring .q { position: absolute; inset: 0; display: grid; place-items: center; }
-.btn.busy { opacity: .7; }
-.score-ring .lock svg { width: 16px; height: 16px; transform: none; }
-  </style>
+  <script src="assets/app.d49706bdaa.js" defer></script>
 </head>
 <body>
   <div id="shell" aria-live="polite"></div>
-  <noscript><p style="padding:24px;font-family:system-ui">Clara’s skin quiz needs JavaScript. <a href="https://apps.apple.com/app/id6769718922">Get Clara on the App Store</a>.</p></noscript>
-  <script>
-(function () {
-  "use strict";
-  // Logo: public/icon.svg from starklabs2026-crypto/rate-my-skin (inlined so the file works offline)
-  const LOGO = '<svg viewBox="0 0 1024 1024" fill="none" aria-hidden="true"><rect width="1024" height="1024" rx="240" fill="#FFFFFF"/><circle cx="512" cy="512" r="300" fill="#D97757" fill-opacity="0.24"/><circle cx="440" cy="438" r="162" fill="#D97757" fill-opacity="0.38"/><path d="M318 606C378 708 498 750 612 706C706 670 766 578 770 474C692 576 584 628 454 630C402 630 356 622 318 606Z" fill="#2E211D"/><path d="M372 390C430 310 552 292 634 350C712 404 732 504 684 582C656 490 590 436 486 420C444 414 406 404 372 390Z" fill="#FFFFFF" fill-opacity="0.82"/><circle cx="668" cy="356" r="52" fill="#D97757" fill-opacity="0.72"/></svg>';
-  const BACK = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="#2E211D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const TICK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12.5 9.5 17 19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const LOCK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" fill="#D97757"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#D97757" stroke-width="2.2"/></svg>';
-  const APPLE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M16.7 12.3c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.3 2.9 2.3 1.1 0 1.6-.7 3-.7s1.8.7 3 .7 2-.1 2.9-2.3c.6-.9 1.1-1.8 1.3-2.8-3.3-1.3-3.6-5.8-1.6-7.5zM14.6 5.8c.6-.8 1.1-1.9.9-3-1 .1-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.5 2.9-1.4z"/></svg>';
-
-  // Illustrated, non-photographic face used for the hero and illustrations (no real person).
-  function faceSvg(withScan) {
-    return '<svg viewBox="0 0 200 240" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-      '<rect width="200" height="240" fill="#F8D9CC"/>' +
-      '<path d="M40 240c4-46 30-66 60-66s56 20 60 66z" fill="#E9A88E"/>' +
-      '<rect x="86" y="150" width="28" height="34" rx="12" fill="#EDB59E"/>' +
-      '<ellipse cx="100" cy="112" rx="50" ry="60" fill="#F2C3AE"/>' +
-      '<path d="M48 104c0-42 24-64 54-64 30 0 50 22 50 60-10-20-30-32-56-32-20 0-36 10-48 36z" fill="#5A3A2E"/>' +
-      '<ellipse cx="80" cy="114" rx="5" ry="3.5" fill="#2E211D"/><ellipse cx="120" cy="114" rx="5" ry="3.5" fill="#2E211D"/>' +
-      '<path d="M90 146c6 5 14 5 20 0" stroke="#B5634A" stroke-width="3" stroke-linecap="round" fill="none"/>' +
-      '<ellipse cx="72" cy="134" rx="10" ry="6" fill="#E89A86" opacity=".45"/><ellipse cx="128" cy="134" rx="10" ry="6" fill="#E89A86" opacity=".45"/>' +
-      (withScan ? '<g fill="#fff"><circle cx="70" cy="96" r="3"/><circle cx="130" cy="96" r="3"/><circle cx="100" cy="128" r="3"/><circle cx="76" cy="140" r="3"/><circle cx="124" cy="140" r="3"/><circle cx="100" cy="74" r="3"/></g><path d="M70 96 100 74 130 96 124 140 100 128 76 140z" stroke="#fff" stroke-width="1.2" fill="none" opacity=".8"/>' : '') +
-      '</svg>';
-  }
-
-  // Options mirror rate-my-skin lib/onboarding.ts where the app has an equivalent question.
-  const SKIN_TYPES = [
-    { id: "Dry", ico: "🏜️", sub: "Feels tight, can look flaky" },
-    { id: "Oily", ico: "✨", sub: "Shiny by midday" },
-    { id: "Combination", ico: "🌗", sub: "Oily T-zone, drier cheeks" },
-    { id: "Sensitive", ico: "🌸", sub: "Reacts easily to new products" },
-    { id: "Acne-prone", ico: "🔍", sub: "Breakouts come and go" }
-  ];
-  const CONCERNS = [
-    { id: "Dryness", ico: "💧", metric: "hydration" },
-    { id: "Redness", ico: "🌹", metric: "calmness" },
-    { id: "Dullness", ico: "🌤️", metric: "radiance" },
-    { id: "Acne", ico: "🎯", metric: "clarity" },
-    { id: "Texture", ico: "🫧", metric: "texture" },
-    { id: "Dark spots", ico: "🎨", metric: "uniformity" }
-  ];
-  const AGES = [
-    { id: "18-24", ico: "🌱", sub: "" }, { id: "25-34", ico: "🌿", sub: "" },
-    { id: "35-44", ico: "🌼", sub: "" }, { id: "45-54", ico: "🌻", sub: "" }, { id: "55+", ico: "🌺", sub: "" }
-  ];
-  const SENS = [
-    { id: "rarely", title: "Rarely", ico: "😌", sub: "New products are usually fine" },
-    { id: "sometimes", title: "Sometimes", ico: "🙂", sub: "Some products sting or flush" },
-    { id: "often", title: "Often", ico: "😣", sub: "I have to patch-test everything" }
-  ];
-  const ROUTINES = [
-    { id: "none", title: "Nothing yet", ico: "🫥", sub: "Water and go" },
-    { id: "basic", title: "The basics", ico: "🧴", sub: "Cleanser + moisturiser" },
-    { id: "some", title: "3–5 steps", ico: "🧪", sub: "Serums, SPF, the works-ish" },
-    { id: "lots", title: "6+ steps", ico: "💅", sub: "I love a full routine" }
-  ];
-  const WATER = [
-    { id: "Less than 1 liter", title: "Less than 1 litre", ico: "🥛", sub: "A few glasses" },
-    { id: "About 1 liter", title: "About 1 litre", ico: "💧", sub: "4–5 glasses" },
-    { id: "More than 1 liter", title: "More than 1 litre", ico: "🌊", sub: "I always have a bottle" }
-  ];
-  const GOALS = [
-    { id: "Clearer skin", ico: "🎯", sub: "Fewer visible breakouts" },
-    { id: "Even tone", ico: "🎨", sub: "A more uniform look" },
-    { id: "Better hydration", ico: "💧", sub: "Plump, comfortable skin" },
-    { id: "Confidence boost", ico: "💖", sub: "Feel good bare-faced" },
-    { id: "All of the above", ico: "✨", sub: "The full glow-up" }
-  ];
-  const METRICS = [
-    ["clarity", "Clarity"], ["texture", "Pores"], ["hydration", "Hydration"],
-    ["uniformity", "Evenness"], ["radiance", "Radiance"], ["calmness", "Calmness"]
-  ];
-  // Cosmetic, non-clinical copy (same "focus area" language the app's scan prompt enforces)
-  const CONCERN_COPY = {
-    "Dryness": "Your skin may be asking for more moisture support.",
-    "Redness": "A calmer, gentler routine is a good place to start.",
-    "Dullness": "Brightness often follows sleep, water and gentle exfoliation.",
-    "Acne": "Simple, consistent basics help keep things clearer-looking.",
-    "Texture": "Smoother-looking skin starts with gentle, steady care.",
-    "Dark spots": "Daily sun protection is the cornerstone for a more even look."
-  };
-
-  // Prices/trial: fallbackPlans in rate-my-skin app/paywall/index.tsx (live prices come from the RevenueCat offering)
-  const PRICES = {
-    annual: { label: "Yearly Premium", price: 49.00, per: "year", productId: "com.ratemyskin.premium.yearly", pkg: "$rc_annual" },
-    weekly: { label: "Weekly Premium", price: 6.99, per: "week", productId: "com.ratemyskin.premium.weekly", pkg: "$rc_weekly" }
-  };
-  const TRIAL_DAYS = 3;
-
-  const HOOKS = {
-    glow: { kicker: "AI skin analysis", h: 'Find out what your skin <span class="accent">actually needs.</span>', p: "Take a 1-minute skin quiz and get your personal glow plan. Then scan a selfie in the app for your Glow Score." },
-    acne: { kicker: "Clearer-looking skin", h: 'Stop guessing. <span class="accent">Start with your skin.</span>', p: "Answer 7 quick questions and see the focus areas and routine basics Clara would start you on." },
-    routine: { kicker: "Your routine, simplified", h: 'A skincare routine <span class="accent">built around you.</span>', p: "1-minute quiz → personal AM/PM glow plan. No 12-step routines, no random product buying." }
-  };
-
-  const QUIZ = ["q-skin", "q-concerns", "q-age", "q-sens", "q-routine", "q-water", "q-goal"];
-  const DEFAULTS = { skin: "Combination", concerns: ["Dullness", "Texture"], age: "25-34", sens: "sometimes", routine: "basic", water: "About 1 liter", goal: "All of the above" };
-  // Extra hook variants (?hook=<key>); default and original hooks above are unchanged.
-  HOOKS.younger = {
-    kicker: "Your glow-up, tracked",
-    h: 'Look 5 years younger in <span class="accent">' + (parseInt((window.CLARA_CONFIG || {}).youngerHookDays, 10) || 30) + " days.</span>",
-    p: "Your personalised glow routine, tracked by AI skin scans. Results vary. Cosmetic guidance, not medical advice."
-  };
-
-  // ---------------------------------------------------------------------
-  // Attribution + session (sessionStorage, survives reloads in the tab)
-  // ---------------------------------------------------------------------
-  const CFG = window.CLARA_CONFIG || {};
-  const ATTR_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ttclid", "fbclid", "hook"];
-  const params = new URLSearchParams(location.search);
-  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
-  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
-  function uuid() {
-    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-    return "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
-  }
-  const SESSION_ID = ssGet("clara_sid") || uuid(); ssSet("clara_sid", SESSION_ID);
-  const ATTR = (function () {
-    let a = {}; try { a = JSON.parse(ssGet("clara_attr") || "{}") || {}; } catch (e) { a = {}; }
-    ATTR_KEYS.forEach(function (k) { const v = params.get(k); if (v) a[k] = v.slice(0, k === "ttclid" || k === "fbclid" ? 300 : 200); });
-    if (!a.landing_url) a.landing_url = location.href.slice(0, 1000);
-    if (!a.referrer && document.referrer) a.referrer = document.referrer.slice(0, 500);
-    ssSet("clara_attr", JSON.stringify(a));
-    return a;
-  })();
-
-  // ---------------------------------------------------------------------
-  // Pixels: only load when an id is configured; otherwise every call no-ops
-  // ---------------------------------------------------------------------
-  const TT_ID = String(CFG.tiktokPixelId || "").trim();
-  const FB_ID = String(CFG.metaPixelId || "").trim();
-  if (TT_ID) {
-    !function (w, d, t) { w.TiktokAnalyticsObject = t; var ttq = w[t] = w[t] || []; ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias", "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"], ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } }; for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]); ttq.instance = function (t) { for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]); return e }, ttq.load = function (e, n) { var r = "https://analytics.tiktok.com/i18n/pixel/events.js", o = n && n.partner; ttq._i = ttq._i || {}, ttq._i[e] = [], ttq._i[e]._u = r, ttq._t = ttq._t || {}, ttq._t[e] = +new Date, ttq._o = ttq._o || {}, ttq._o[e] = n || {}; n = d.createElement("script"); n.type = "text/javascript", n.async = !0, n.src = r + "?sdkid=" + e + "&lib=" + t; e = d.getElementsByTagName("script")[0]; e.parentNode.insertBefore(n, e) }; ttq.load(TT_ID); ttq.page(); }(window, document, "ttq");
-  }
-  if (FB_ID) {
-    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-    window.fbq("init", FB_ID); window.fbq("track", "PageView");
-  }
-  function tt(name, props, eventId) { if (TT_ID && window.ttq) try { window.ttq.track(name, props || {}, { event_id: eventId }); } catch (e) {} }
-  function fb(kind, name, props, eventId) { if (FB_ID && window.fbq) try { window.fbq(kind, name, props || {}, { eventID: eventId }); } catch (e) {} }
-  async function sha256(s) {
-    try { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join(""); } catch (e) { return null; }
-  }
-
-  // ---------------------------------------------------------------------
-  // First-party funnel analytics -> Supabase (insert-only tables)
-  // ---------------------------------------------------------------------
-  function sbInsert(table, row) {
-    if (!CFG.supabaseUrl || !CFG.supabaseKey) return Promise.resolve(false);
-    return fetch(CFG.supabaseUrl + "/rest/v1/" + table, {
-      method: "POST", keepalive: true,
-      headers: { apikey: CFG.supabaseKey, "Content-Type": "application/json", Prefer: "return=minimal" },
-      body: JSON.stringify(row)
-    }).then(function (r) { return r.ok; }).catch(function () { return false; });
-  }
-  function attrCols() {
-    return { hook: state.hook, utm_source: ATTR.utm_source || null, utm_medium: ATTR.utm_medium || null, utm_campaign: ATTR.utm_campaign || null,
-      utm_content: ATTR.utm_content || null, utm_term: ATTR.utm_term || null, ttclid: ATTR.ttclid || null, fbclid: ATTR.fbclid || null,
-      user_agent: navigator.userAgent.slice(0, 500) };
-  }
-  // Ordered funnel steps (step_index feeds the clara_funnel_conversion view)
-  const STEP_INDEX = { landing_view: 0, quiz_start: 1, quiz_skin: 2, quiz_concerns: 3, quiz_age: 4, quiz_sens: 5, quiz_routine: 6, quiz_water: 7, quiz_goal: 8,
-    plan_view: 9, email_view: 10, lead_submitted: 11, paywall_view: 12, app_store_click: 13 };
-  function track(event, props) {
-    props = props || {};
-    const eventId = SESSION_ID.slice(0, 18) + "-" + event + "-" + Date.now().toString(36);
-    const idx = STEP_INDEX[event];
-    state.events.push({ name: event, props: props, at: Date.now() });
-    const row = Object.assign({ session_id: SESSION_ID, event: event, step: idx != null ? event : (props.step || null), step_index: idx != null ? idx : null,
-      props: Object.assign({ v: CFG.funnelVersion, event_id: eventId }, props), client_ts: new Date().toISOString(),
-      referrer: ATTR.referrer || null, page_url: location.href.slice(0, 1000) }, attrCols());
-    sbInsert("clara_funnel_events", row);
-    // Ad pixels
-    const content = { content_id: "clara_premium", content_type: "product", content_name: "Clara skin quiz" };
-    switch (event) {
-      case "landing_view": tt("ViewContent", content, eventId); fb("track", "ViewContent", { content_name: "Clara skin quiz", content_ids: ["clara_premium"], content_type: "product" }, eventId); break;
-      case "quiz_start": tt("QuizStart", {}, eventId); fb("trackCustom", "QuizStart", {}, eventId); break;
-      case "plan_view": tt("QuizComplete", {}, eventId); fb("trackCustom", "QuizComplete", {}, eventId); break;
-      case "paywall_view": tt("PaywallView", {}, eventId); fb("trackCustom", "PaywallView", {}, eventId); break;
-      case "lead_submitted":
-        tt("CompleteRegistration", content, eventId); tt("Lead", content, eventId + "-l");
-        fb("track", "Lead", {}, eventId); fb("track", "CompleteRegistration", {}, eventId + "-r"); break;
-      case "app_store_click": {
-        const p = PRICES[state.plan] || PRICES.annual;
-        const v = { content_id: p.productId, content_type: "product", content_name: p.label, value: p.price, currency: "USD", quantity: 1 };
-        tt("ClickButton", { content_name: "start_free_trial" }, eventId + "-c"); tt("InitiateCheckout", v, eventId);
-        fb("track", "InitiateCheckout", { value: p.price, currency: "USD", content_ids: [p.productId], content_type: "product" }, eventId); break;
-      }
-      default:
-        if (event.indexOf("quiz_") === 0) { tt("QuizStep", { content_name: event }, eventId); fb("trackCustom", "QuizStep", { step: event }, eventId); }
-    }
-  }
-
-  // ---------------------------------------------------------------------
-  // App Store / OneLink hand-off
-  // ---------------------------------------------------------------------
-  function appStoreFallback() {
-    const base = CFG.appStoreUrl || "https://apps.apple.com/app/id6769718922";
-    if (!CFG.appleProviderToken) return base;
-    const u = new URL(base); u.searchParams.set("pt", CFG.appleProviderToken);
-    u.searchParams.set("ct", (ATTR.utm_campaign || "web_funnel").slice(0, 40)); u.searchParams.set("mt", "8");
-    return u.toString();
-  }
-  function storeUrl() {
-    const fallback = appStoreFallback();
-    const tpl = String(CFG.oneLinkTemplateId || "").trim();
-    if (!tpl) return fallback;
-    const u = new URL("https://" + (CFG.oneLinkDomain || "clara.onelink.me") + "/" + encodeURIComponent(tpl));
-    const set = function (k, v) { if (v) u.searchParams.set(k, String(v)); };
-    set("pid", CFG.oneLinkPid || "web_funnel");
-    set("c", ATTR.utm_campaign || "web_funnel");
-    set("af_channel", ATTR.utm_source); set("af_adset", ATTR.utm_content); set("af_ad", ATTR.utm_term);
-    set("af_sub1", ATTR.ttclid); set("af_sub2", ATTR.fbclid); set("af_sub3", state.hook); set("af_sub4", SESSION_ID); set("af_sub5", state.plan);
-    set("utm_source", ATTR.utm_source); set("utm_medium", ATTR.utm_medium); set("utm_campaign", ATTR.utm_campaign);
-    set("utm_content", ATTR.utm_content); set("utm_term", ATTR.utm_term);
-    set("deep_link_value", "paywall");
-    set("af_r", fallback);
-    return u.toString();
-  }
-
-  // ---------------------------------------------------------------------
-  // State
-  // ---------------------------------------------------------------------
-  const state = {
-    screen: "landing",
-    hook: HOOKS[params.get("hook") || ATTR.hook] ? (params.get("hook") || ATTR.hook) : "glow",
-    answers: { skin: null, concerns: [], age: null, sens: null, routine: null, water: null, goal: null },
-    plan: "annual", email: "", emailError: false, saving: false, loadingStep: 0, events: []
-  };
-  let loadTimer = null;
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-
-  function header(o) {
-    o = o || {};
-    const brand = '<div class="header-brand"><div class="mark">' + LOGO + '</div><span>Clara</span></div>';
-    if (!o.back && o.progress == null) return '<div class="header">' + brand + "</div>";
-    const back = o.back ? '<button class="icon-btn" type="button" data-act="back" aria-label="Back">' + BACK + "</button>" : '<div class="header-spacer"></div>';
-    const mid = o.progress != null ? '<div class="progress-wrap"><div class="progress-bar" style="width:' + o.progress + '%"></div></div>' : brand;
-    return '<div class="header">' + back + mid + (o.progress != null ? '<div class="header-spacer"></div>' : "") + "</div>";
-  }
-  function cta(label, act, extra) {
-    extra = extra || {};
-    return '<div class="sticky-cta"><button class="btn" type="button" data-act="' + act + '"' + (extra.disabled ? " disabled" : "") + ">" + label + "</button>" +
-      (extra.secondary ? extra.secondary : "") + (extra.fine ? '<p class="fine">' + extra.fine + "</p>" : "") + "</div>";
-  }
-  function choiceList(list, current, key) {
-    return '<div class="choices">' + list.map(function (it) {
-      const on = it.id === current ? " is-on" : "";
-      return '<button class="choice' + on + '" type="button" data-act="pick" data-key="' + key + '" data-id="' + esc(it.id) + '">' +
-        '<span class="choice-ico">' + it.ico + "</span><span><b>" + (it.title || it.id) + "</b>" + (it.sub ? '<span class="sub">' + it.sub + "</span>" : "") + "</span>" +
-        '<span class="chk">' + (on ? TICK : "") + "</span></button>";
-    }).join("") + "</div>";
-  }
-  function quizProgress() { return Math.round(((QUIZ.indexOf(state.screen) + 1) / (QUIZ.length + 1)) * 100); }
-  function stepFrame(kicker, title, sub, body, foot) {
-    return header({ back: true, progress: quizProgress() }) + '<div class="screen"><div class="scroll">' +
-      '<div class="step-title"><p class="kicker">✦ ' + kicker + '</p><h1 class="h2">' + title + "</h1>" + (sub ? '<p class="lede">' + sub + "</p>" : "") + "</div>" +
-      body + "</div>" + (foot || "") + "</div>";
-  }
-
-  function landing() {
-    const h = HOOKS[state.hook];
-    return header() + '<div class="screen"><div class="hero">' +
-      '<p class="kicker">✦ ' + h.kicker + "</p><h1>" + h.h + '</h1><p class="lede">' + h.p + "</p>" +
-      '<div class="face-stage"><div class="face-card">' + faceSvg(true) + '<div class="scan-frame"></div><div class="scan-line"></div></div>' +
-      '<div class="float-pill" style="left:-34px;top:34px"><span class="dot"></span>Hydration · focus area</div>' +
-      '<div class="float-pill" style="right:-30px;top:132px"><span class="dot"></span>6-week glow plan</div>' +
-      '<div class="float-pill" style="left:-18px;bottom:16px"><span class="dot"></span>Your Glow Score</div></div>' +
-      '<div class="trust"><span>⏱ 1-minute quiz</span><span>🎁 ' + TRIAL_DAYS + '-day free trial</span><span>Cancel anytime</span></div>' +
-      "</div>" + cta("Take the skin quiz", "start", { fine: 'Cosmetic glow guidance, not medical advice. · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a>' }) + "</div>";
-  }
-
-  function concernsScreen() {
-    const sel = state.answers.concerns;
-    const body = '<div class="grid2">' + CONCERNS.map(function (c) {
-      const on = sel.indexOf(c.id) >= 0 ? " is-on" : "";
-      return '<button class="choice' + on + '" type="button" data-act="toggle-concern" data-id="' + c.id + '"><span class="choice-ico">' + c.ico + "</span><b>" + c.id + '</b><span class="chk">' + (on ? TICK : "") + "</span></button>";
-    }).join("") + "</div>";
-    return stepFrame("Focus areas", "What would you like support with?", "Pick all that apply.", body,
-      cta("Continue", "concerns-next", { disabled: sel.length === 0 }));
-  }
-
-  const LOAD_ITEMS = ["Reading your skin type & focus areas", "Matching your lifestyle answers", "Mapping your 6 glow metrics", "Building your AM/PM glow plan"];
-  function loadingScreen() {
-    const pct = Math.min(100, Math.round((state.loadingStep / LOAD_ITEMS.length) * 100));
-    const C = 2 * Math.PI * 64;
-    const rows = LOAD_ITEMS.map(function (l, i) {
-      const cls = i < state.loadingStep ? "done" : i === state.loadingStep ? "now" : "";
-      return '<div class="load-item ' + cls + '"><span class="st">' + (i < state.loadingStep ? TICK : "") + "</span>" + l + "</div>";
-    }).join("");
-    return header() + '<div class="screen"><div class="center-screen">' +
-      '<div class="ring-wrap"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" stroke="#FFF7F4" stroke-width="12" fill="none"/><circle cx="75" cy="75" r="64" stroke="#D97757" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - pct / 100)) + '" style="transition:stroke-dashoffset .5s"/></svg><div class="ring-pct">' + pct + "%</div></div>" +
-      '<h1 class="h2">Building your skin plan…</h1><p class="lede">Building your personal glow plan from your answers.</p>' + "" +
-      '<div class="load-list">' + rows + "</div></div></div>";
-  }
-
-  function focusMetrics() { return state.answers.concerns.map(function (c) { const f = CONCERNS.find(function (x) { return x.id === c; }); return f && f.metric; }); }
-
-  function routineFor(a) {
-    const moist = a.skin === "Oily" || a.skin === "Acne-prone" ? "Lightweight gel moisturiser" : a.skin === "Dry" ? "Richer cream moisturiser" : "Gentle moisturiser";
-    const cleanse = a.sens === "often" || a.skin === "Sensitive" ? "Fragrance-free gentle cleanse" : "Gentle cleanse";
-    return {
-      am: [cleanse, moist, "Broad-spectrum SPF, every day"],
-      pm: [cleanse, a.water === "Less than 1 liter" ? "Glass of water + moisturiser" : moist]
-    };
-  }
-
-  function progressChart() {
-    // Illustrative only. In the app, projectedScore is 0.8–1.5 above the scan score at ~42 days (server/analyze.ts).
-    const pts = [[0, 0], [1, 0.18], [2, 0.38], [3, 0.55], [4, 0.72], [5, 0.86], [6, 1]];
-    const W = 300, H = 120, pl = 10, pr = 10, pt = 18, pb = 26;
-    const xs = function (t) { return pl + (t / 6) * (W - pl - pr); };
-    const ys = function (v) { return pt + (1 - v) * (H - pt - pb); };
-    const d = pts.map(function (p, i) { return (i ? "L" : "M") + xs(p[0]).toFixed(1) + " " + ys(p[1]).toFixed(1); }).join(" ");
-    const area = d + " L" + xs(6) + " " + (H - pb) + " L" + xs(0) + " " + (H - pb) + "Z";
-    return '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" width="100%"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D97757" stop-opacity=".28"/><stop offset="1" stop-color="#D97757" stop-opacity="0"/></linearGradient></defs>' +
-      '<path d="' + area + '" fill="url(#g)"/><path d="' + d + '" stroke="#D97757" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-      '<circle cx="' + xs(0) + '" cy="' + ys(0) + '" r="5" fill="#fff" stroke="#D97757" stroke-width="3"/><circle cx="' + xs(6) + '" cy="' + ys(1) + '" r="6" fill="#D97757"/>' +
-      '<text x="' + xs(0) + '" y="' + (H - 6) + '" font-size="11" font-weight="800" fill="#7F655C" font-family="system-ui">Today</text>' +
-      '<text x="' + (xs(6) - 40) + '" y="' + (H - 6) + '" font-size="11" font-weight="800" fill="#7F655C" font-family="system-ui">Week 6</text>' +
-      '<text x="' + (xs(6) - 80) + '" y="' + (ys(1) + 4) + '" font-size="11" font-weight="900" fill="#D97757" font-family="system-ui">Your goal</text></svg>';
-  }
-
-  function results() {
-    const a = state.answers, fm = focusMetrics(), r = routineFor(a);
-    const C = 2 * Math.PI * 44;
-    const metrics = METRICS.map(function (m) {
-      const focus = fm.indexOf(m[0]) >= 0;
-      return '<div class="metric"><span>' + m[1] + (focus ? '<span class="tag-focus">Focus</span>' : "") + '</span><div class="bar blur" style="filter:blur(2.5px)"><i style="width:60%;opacity:.35"></i></div><span class="lk">' + LOCK + "</span></div>";
-    }).join("");
-    const concerns = a.concerns.slice(0, 3).map(function (c) {
-      const f = CONCERNS.find(function (x) { return x.id === c; });
-      return '<div class="concern"><span class="ci">' + f.ico + "</span><div><b>" + c + "</b><p>" + CONCERN_COPY[c] + "</p></div></div>";
-    }).join("");
-    const li = function (arr) {
-      return arr.map(function (s, i) { return "<li><em>" + (i + 1) + "</em>" + s + "</li>"; }).join("") +
-        '<li class="locked-row"><em>' + LOCK + '</em><span class="blur" style="filter:blur(3.5px)">Personal step</span></li>';
-    };
-    return header({ back: true }) + '<div class="screen"><div class="scroll">' +
-      '<p class="kicker">✦ Your skin plan</p><h1 class="h2">Your personal glow plan is ready ✨</h1>' +
-      '<p class="lede">Based on your answers: ' + esc(a.skin || "") + " skin, focusing on " + esc(a.concerns.join(" & ").toLowerCase()) + ".</p>" +
-      '<div class="card score-card"><div class="score-ring"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" stroke="#FFF7F4" stroke-width="10" fill="none"/><circle cx="52" cy="52" r="44" stroke="#F2C8BA" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * 0.5) + '"/></svg><div class="lock"><span>' + LOCK + "</span></div></div>" +
-      '<div><h3>Glow Score</h3><p class="sub">Your score, tier and cosmetic skin age come from your first selfie scan in the Clara app.</p></div></div>' +
-      '<div class="card"><h3>Your 6 glow metrics</h3><p class="sub">Measured from your selfie scan in the app.</p>' + metrics + "</div>" +
-      '<div class="card"><h3>Top focus areas</h3>' + concerns + "</div>" +
-      '<div class="card"><h3>Your AM / PM glow routine</h3><p class="sub">Gentle basics first. Your full plan unlocks in Clara.</p>' +
-      '<div class="routine"><div class="col"><h4>☀️ Morning</h4><ul>' + li(r.am) + '</ul></div><div class="col"><h4>🌙 Evening</h4><ul>' + li(r.pm) + "</ul></div></div></div>" +
-      '<div class="card"><h3>Your 6-week glow-up</h3><p class="sub">Illustrative example, not a prediction. The app tracks your real score scan by scan.</p>' + progressChart() + "</div>" +
-      '<p class="disclaimer">These are AI-generated cosmetic suggestions, not medical advice. Clara is an AI glow coach, not a digital doctor. For irritation, pain, sudden changes, or medical concerns, consult a qualified professional.</p>' +
-      "</div>" + cta("Save my skin plan", "to-email") + "</div>";
-  }
-
-  function emailScreen() {
-    return header({ back: true }) + '<div class="screen"><div class="scroll">' +
-      '<p class="kicker">✦ Save your skin plan</p><h1 class="h2">Where should we save your plan?</h1>' +
-      '<p class="lede">We’ll keep your quiz answers with your email. Use the same email when you sign up in Clara.</p>' +
-      '<form data-form="email" novalidate><input class="input' + (state.emailError ? " err" : "") + '" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" value="' + esc(state.email) + '" data-act="email" aria-label="Email address">' +
-      (state.emailError ? '<p class="err-text">Please enter a valid email.</p>' : "") + "</form>" +
-      '<div class="perks"><div><i>✓</i>Your quiz answers, saved</div><div><i>✓</i>Skincare tips from Clara, now and then</div><div><i>✓</i>No spam. Unsubscribe anytime</div></div>' +
-      '<p class="privacy">By continuing you agree that Clara stores your email and quiz answers to send you your plan and occasional Clara emails. We never sell your data. <a href="privacy.html" target="_blank" rel="noopener">Privacy notice</a></p>' +
-      "</div>" + cta(state.saving ? "Saving…" : "Save my plan", "save-email", { disabled: state.saving }) + "</div>";
-  }
-
-  function paywall() {
-    const on = state.plan, A = PRICES.annual, W = PRICES.weekly;
-    const perWeekA = A.price / 52;
-    const savePct = Math.round((1 - A.price / (W.price * 52)) * 100);
-    return header({ back: true }) + '<div class="screen"><div class="scroll">' +
-      '<p class="kicker">👑 Clara Premium</p><h1 class="h2">Unlock your full skin report</h1>' +
-      '<p class="lede">Start a ' + TRIAL_DAYS + '-day free trial in the Clara app. Your Glow Score, skin age, full routine and progress tracking.</p>' +
-      '<div class="plans">' +
-      '<button class="plan' + (on === "annual" ? " is-on" : "") + '" type="button" data-act="plan" data-id="annual"><span class="badge">Best value</span><span class="radio">' + (on === "annual" ? "<i></i>" : "") + '</span><div><h3>Yearly</h3><p class="ps">$' + A.price.toFixed(2) + ' / year after trial</p><span class="save">Save ' + savePct + '% vs weekly</span></div><div class="pr"><b>$' + perWeekA.toFixed(2) + "</b><span>per week</span></div></button>" +
-      '<button class="plan' + (on === "weekly" ? " is-on" : "") + '" type="button" data-act="plan" data-id="weekly"><span class="radio">' + (on === "weekly" ? "<i></i>" : "") + '</span><div><h3>Weekly</h3><p class="ps">Flexible · ' + TRIAL_DAYS + ' days free</p></div><div class="pr"><b>$' + W.price.toFixed(2) + "</b><span>per week</span></div></button>" +
-      "</div>" +
-      '<div class="timeline">' +
-      '<div class="tl-item"><div class="tl-rail"><span class="tl-dot">📲</span><span class="tl-line"></span></div><div><h4>Today: get Clara</h4><p>Download the app and start your free trial there. Nothing is charged on this page.</p></div></div>' +
-      '<div class="tl-item"><div class="tl-rail"><span class="tl-dot soft"></span><span class="tl-line"></span></div><div><h4>Days 1–' + TRIAL_DAYS + ': full access</h4><p>Scan your skin, see your Glow Score and your full glow plan.</p></div></div>' +
-      '<div class="tl-item"><div class="tl-rail"><span class="tl-dot soft"></span></div><div><h4>After day ' + TRIAL_DAYS + ': plan begins</h4><p>Apple bills the plan you pick in the app unless you cancel at least 24 hours before the trial ends.</p></div></div></div>' +
-      '<div class="features"><div><i>✦</i>Unlimited skin scores</div><div><i>✦</i>Cosmetic skin age every scan</div><div><i>✦</i>Full report: 6 glow metrics</div><div><i>✦</i>6-week skin plan + daily quests</div><div><i>✦</i>Progress history</div></div>' +
-      '<div class="apple-note"><span style="font-size:22px">🍏</span><div><b>Billed securely by Apple</b>Your trial and subscription are handled through your Apple ID. Cancel anytime in Settings › Apple ID › Subscriptions.</div></div>' +
-      '<div class="faq"><h3>Questions</h3>' +
-      '<details><summary>When will I be charged?</summary><p>Never on this page. You start the ' + TRIAL_DAYS + '-day free trial inside the Clara app, and Apple only bills when the trial ends if you keep it. Free trial is for eligible new subscribers.</p></details>' +
-      '<details><summary>Can I cancel anytime?</summary><p>Yes. Cancel at least 24 hours before renewal in Settings › Apple ID › Subscriptions and you won’t be charged again.</p></details>' +
-      '<details><summary>How do I get started?</summary><p>Tap the button below to open Clara on the App Store. Download it, start your free trial, then take your first selfie scan.</p></details>' +
-      '<details><summary>Is Clara a medical tool?</summary><p>No. Clara gives AI-generated cosmetic suggestions, not medical advice or diagnosis. For skin concerns, consult a qualified professional.</p></details>' +
-      "</div>" +
-      '<p class="legal">Prices in USD. The final price in your currency is shown by Apple in the app before you confirm. Clara is available on iPhone.</p>' +
-      "</div>" + cta("Start my " + TRIAL_DAYS + "-day free trial", "start-trial", { fine: TRIAL_DAYS + "-day free trial in the app · then " + (on === "annual" ? "$49.00/year" : "$6.99/week") + " · Cancel anytime" }) + "</div>";
-  }
-
-  function handoff() {
-    const url = storeUrl();
-    return header() + '<div class="screen"><div class="scroll" style="text-align:center">' +
-      '<div class="ok-circle"><svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M5 12.5 9.5 17 19 7" stroke="#D97757" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
-      '<h1 class="h2">Your plan is saved ✨<br>Opening the App Store…</h1>' +
-      '<p class="lede">Start your ' + TRIAL_DAYS + '-day free trial in the Clara app.</p>' +
-      '<div class="steps"><div><b>1</b>Download Clara from the App Store</div><div><b>2</b>Start your free trial in the app</div><div><b>3</b>Take your first selfie scan</div></div>' +
-      "</div>" + '<div class="sticky-cta"><a class="store-btn" id="store-link" href="' + esc(url) + '" data-act="store-link">' + APPLE +
-      '<span style="text-align:left;line-height:1.05"><span style="display:block;font-size:10px;opacity:.85">Download on the</span>App Store</span></a>' +
-      '<p class="fine">iPhone · Clara: AI Skin analyser</p></div></div>';
-  }
-
-  function render() {
-    const s = state.screen, a = state.answers;
-    const map = {
-      landing: landing,
-      "q-skin": function () { return stepFrame("Skin type", "What does your skin usually feel like?", "Choose the closest match.", choiceList(SKIN_TYPES, a.skin, "skin")); },
-      "q-concerns": concernsScreen,
-      "q-age": function () { return stepFrame("About you", "What’s your age range?", "Skin needs shift over time. This tunes your plan.", choiceList(AGES, a.age, "age")); },
-      "q-sens": function () { return stepFrame("Sensitivity", "How does your skin react to new products?", "", choiceList(SENS, a.sens, "sens")); },
-      "q-routine": function () { return stepFrame("Routine", "What does your routine look like today?", "", choiceList(ROUTINES, a.routine, "routine")); },
-      "q-water": function () { return stepFrame("Hydration", "How much water do you drink daily?", "This helps personalise your plan.", choiceList(WATER, a.water, "water")); },
-      "q-goal": function () { return stepFrame("Glow goal", "What are you building toward?", "Choose your main focus.", choiceList(GOALS, a.goal, "goal")); },
-      loading: loadingScreen, results: results, email: emailScreen, paywall: paywall, handoff: handoff
-    };
-    document.getElementById("shell").innerHTML = (map[s] || landing)();
-  }
-
-  const ORDER = ["landing"].concat(QUIZ, ["loading", "results", "email", "paywall", "handoff"]);
-  function go(screen) {
-    state.screen = screen;
-    const ev = { results: "plan_view", email: "email_view", paywall: "paywall_view" }[screen];
-    if (ev) track(ev);
-    render();
-    const sc = document.querySelector(".scroll"); if (sc) sc.scrollTop = 0;
-    if (screen === "loading") startLoading();
-    try { history.replaceState(null, "", location.pathname + location.search + (screen === "landing" ? "" : "#" + screen)); } catch (e) {}
-  }
-  function back() {
-    track("back", { step: state.screen });
-    if (state.screen === "results") return go("q-goal");
-    if (state.screen === "handoff") return go("paywall");
-    const i = ORDER.indexOf(state.screen);
-    go(ORDER[Math.max(0, i - 1)]);
-  }
-  function startLoading() {
-    clearInterval(loadTimer); state.loadingStep = 0; render();
-    loadTimer = setInterval(function () {
-      if (state.screen !== "loading") return clearInterval(loadTimer);
-      state.loadingStep++; render();
-      if (state.loadingStep >= LOAD_ITEMS.length) { clearInterval(loadTimer); setTimeout(function () { if (state.screen === "loading") go("results"); }, 500); }
-    }, 750);
-  }
-  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).trim()); }
-
-  async function saveEmail() {
-    const email = state.email.trim().toLowerCase();
-    if (!validEmail(email)) { state.emailError = true; render(); return; }
-    state.emailError = false; state.saving = true; render();
-    const row = Object.assign({ session_id: SESSION_ID, email: email, answers: Object.assign({ plan_hook: state.hook }, state.answers) }, attrCols());
-    delete row.user_agent; row.user_agent = navigator.userAgent.slice(0, 500);
-    const timeout = new Promise(function (res) { setTimeout(function () { res(false); }, 4000); });
-    const ok = await Promise.race([sbInsert("clara_funnel_leads", row), timeout]);
-    if (TT_ID && window.ttq) { const h = await sha256(email); if (h) try { window.ttq.identify({ email: h }); } catch (e) {} }
-    track("lead_submitted", { email_domain: email.split("@")[1], stored: !!ok });
-    state.saving = false; go("paywall");
-  }
-
-  function startTrial() {
-    track("app_store_click", { plan: state.plan, product: PRICES[state.plan].productId, onelink: !!String(CFG.oneLinkTemplateId || "").trim() });
-    go("handoff");
-    const url = storeUrl();
-    setTimeout(function () { window.location.href = url; }, 900);
-  }
-
-  document.getElementById("shell").addEventListener("submit", function (e) { e.preventDefault(); saveEmail(); });
-  document.getElementById("shell").addEventListener("click", function (e) {
-    const el = e.target.closest("[data-act]");
-    if (!el) return;
-    switch (el.dataset.act) {
-      case "start": track("quiz_start"); go("q-skin"); break;
-      case "back": back(); break;
-      case "pick": {
-        state.answers[el.dataset.key] = el.dataset.id; render();
-        const next = ORDER[ORDER.indexOf(state.screen) + 1];
-        track("quiz_" + el.dataset.key, { answer: el.dataset.id });
-        setTimeout(function () { go(next); }, 220); break;
-      }
-      case "toggle-concern": {
-        const list = state.answers.concerns, id = el.dataset.id, i = list.indexOf(id);
-        if (i >= 0) list.splice(i, 1); else list.push(id); render(); break;
-      }
-      case "concerns-next": track("quiz_concerns", { answer: state.answers.concerns.join(",") }); go("q-age"); break;
-      case "to-email": go("email"); break;
-      case "save-email": if (!state.saving) saveEmail(); break;
-      case "plan": state.plan = el.dataset.id; track("plan_select", { step: "paywall", plan: state.plan }); render(); break;
-      case "start-trial": startTrial(); break;
-      case "store-link": track("store_link_tap", { step: "handoff" }); break;
-    }
-  });
-  document.getElementById("shell").addEventListener("input", function (e) {
-    if (e.target.dataset.act === "email") { state.email = e.target.value; if (state.emailError && validEmail(state.email)) { state.emailError = false; e.target.classList.remove("err"); const m = document.querySelector(".err-text"); if (m) m.remove(); } }
-  });
-
-  window.__claraFunnel = { getState: function () { return JSON.parse(JSON.stringify(state)); }, storeUrl: storeUrl, sessionId: SESSION_ID, attribution: ATTR };
-  render();
-  track("landing_view", { hook: state.hook });
-})();
-  </script>
+  <p class="desk-note">Clara: AI Skin analyser<i></i>Best on iPhone<i></i><a href="privacy.html">Privacy</a></p>
+  <noscript><p style="padding:24px;font-family:system-ui;color:#FFF7F4">Clara’s skin quiz needs JavaScript. <a href="https://apps.apple.com/app/id6769718922" style="color:#FFB38F">Get Clara on the App Store</a>.</p></noscript>
 </body>
 </html>

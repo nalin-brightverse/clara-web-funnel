@@ -1,27 +1,48 @@
-# Assembles dist-free index.html from the original mock's styles/data + production JS in src/.
-import re, pathlib
-src = pathlib.Path('/workspace/clara-web-funnel/index.html').read_text().split('\n')
-L = lambda a, b: '\n'.join(src[a-1:b])  # 1-indexed inclusive
-css = L(11, 207)
-partA = L(214, 298)        # icons, faceSvg, quiz data, metrics, copy, PRICES, TRIAL_DAYS
-hooks = L(301, 308)        # HOOKS, QUIZ, DEFAULTS
-helpers = L(329, 377)      # header, cta, choiceList, stepFrame, landing, concernsScreen
-loader = L(391, 430)       # LOAD_ITEMS, loadingScreen, focusMetrics, routineFor, progressChart
-def rep(s, a, b):
-    assert a in s, a[:60]
-    return s.replace(a, b)
-partA = rep(partA, 'the "demo selfie" (no real person, no upload)', 'illustrations (no real person)')
-helpers = rep(helpers, '<span class="dot"></span>Glow Score <span class="blur" style="filter:blur(3px)">8.2</span>', '<span class="dot"></span>Your Glow Score')
-helpers = rep(helpers, '{ fine: "Cosmetic glow guidance, not medical advice." }', '{ fine: \'Cosmetic glow guidance, not medical advice. · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a>\' }')
-loader = rep(loader, "Analysing your skin…", "Building your skin plan…")
-loader = rep(loader, "from your answers' + (state.selfie ? \" and selfie\" : \"\") + \".</p>", "from your answers.</p>' + \"")
-css = '\n'.join(l for l in css.split('\n') if not l.startswith(('.demo-note','.selfie-box','.ph ','.sheet','.handle','.sum','.pay-btn','.apple ','.card-pay','.or','.guarantee','.price-src','.quote','.avatar','.tips')))
-head = pathlib.Path('src/head.html').read_text()
-out = (head + css + '\n' + pathlib.Path('src/extra.css').read_text() + '  </style>\n</head>\n<body>\n  <div id="shell" aria-live="polite"></div>\n'
-       '  <noscript><p style="padding:24px;font-family:system-ui">Clara’s skin quiz needs JavaScript. <a href="https://apps.apple.com/app/id6769718922">Get Clara on the App Store</a>.</p></noscript>\n'
-       '  <script>\n(function () {\n  "use strict";\n' + partA + '\n\n' + hooks + '\n' + pathlib.Path('src/hooks-extra.js').read_text() + '\n' + pathlib.Path('src/app.js').read_text() + '\n' + helpers + '\n\n' + loader + '\n\n' + pathlib.Path('src/screens.js').read_text())
-for bad in ['mock', 'Mock', 'demo', 'Demo', 'Placeholder', 'TBD', 'selfieScreen', 'checkoutSheet']:
-    hits = [l.strip()[:100] for l in out.split('\n') if bad in l]
-    if hits: print('WARN', bad, hits)
-pathlib.Path('index.html').write_text(out)
-print('bytes', len(out.encode()))
+#!/usr/bin/env python3
+"""Build the Clara web funnel (Dark Glow).
+
+src/config.js   window.CLARA_CONFIG, inlined into index.html
+src/data.js     icons, quiz content, prices
+src/tracking.js attribution, pixels, Supabase logging, OneLink, hooks, state
+src/ui.js       screens, navigation, handlers
+src/styles.css  Dark Glow theme (also used by privacy.html)
+src/*.html      page templates
+
+Outputs index.html, privacy.html and content-hashed assets/app.<hash>.{css,js}
+(old hashed files are removed) so every deploy busts caches.
+"""
+import hashlib, pathlib, re, json
+
+ROOT = pathlib.Path(__file__).resolve().parent
+SRC, ASSETS = ROOT / "src", ROOT / "assets"
+SITE_URL = "https://nalin-brightverse.github.io/clara-web-funnel/"
+
+cfg = (SRC / "config.js").read_text()
+VERSION = re.search(r'funnelVersion:\s*"([^"]+)"', cfg).group(1)
+DAYS = re.search(r'hookDays:\s*(\d+)', cfg).group(1)
+js = ('/*! Clara web funnel ' + VERSION + ' */\n(function () {\n  "use strict";\n' +
+      (SRC / "data.js").read_text() + "\n" + (SRC / "tracking.js").read_text() + "\n" + (SRC / "ui.js").read_text() + "})();\n")
+css = (SRC / "styles.css").read_text()
+
+def h(s): return hashlib.sha256(s.encode()).hexdigest()[:10]
+for old in ASSETS.glob("app.*.*"): old.unlink()
+css_name, js_name = f"assets/app.{h(css)}.css", f"assets/app.{h(js)}.js"
+(ROOT / css_name).write_text(css); (ROOT / js_name).write_text(js)
+
+logo = re.search(r"const LOGO = '(<svg.*?</svg>)'", (SRC / "data.js").read_text()).group(1)
+subs = {"{{VERSION}}": VERSION, "{{DAYS}}": DAYS, "{{SITE_URL}}": SITE_URL, "{{CSS}}": css_name, "{{JS}}": js_name,
+        "{{CONFIG}}": cfg.strip(), "{{LOGO}}": logo, "{{FONT_SORA}}": "assets/fonts/sora-var-latin.woff2"}
+for page in ["index.html", "privacy.html"]:
+    out = (SRC / page).read_text()
+    for k, v in subs.items(): out = out.replace(k, v)
+    assert "{{" not in out, page
+    (ROOT / page).write_text(out)
+
+(ROOT / "site.webmanifest").write_text(json.dumps({
+    "name": "Clara: AI Skin analyser", "short_name": "Clara", "start_url": "./", "display": "standalone",
+    "background_color": "#170D16", "theme_color": "#170D16",
+    "icons": [{"src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=2) + "\n")
+for bad in ["mock", "Mock", "demo", "Demo", "Placeholder", "TBD", "Reminder", "reminder"]:
+    for f in [js, css]:
+        if bad in f: print("WARN contains", bad)
+print(VERSION, css_name, js_name, f"js={len(js)//1024}KB css={len(css)//1024}KB")
