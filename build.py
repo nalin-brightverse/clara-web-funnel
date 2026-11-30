@@ -25,7 +25,10 @@ js = ('/*! Rate My Skin web funnel ' + VERSION + ' */\n(function () {\n  "use st
 css = (SRC / "styles.css").read_text()
 
 def h(s): return hashlib.sha256(s.encode()).hexdigest()[:10]
-for old in ASSETS.glob("app.*.*"): old.unlink()
+# Keep the assets the previous index.html points at, so a CDN-cached old HTML (Pages caches ~10 min) never 404s.
+prev = set(re.findall(r"assets/(app\.[0-9a-f]+\.(?:css|js))", (ROOT / "index.html").read_text())) if (ROOT / "index.html").exists() else set()
+for old in ASSETS.glob("app.*.*"):
+    if old.name not in prev: old.unlink()
 css_name, js_name = f"assets/app.{h(css)}.css", f"assets/app.{h(js)}.js"
 (ROOT / css_name).write_text(css); (ROOT / js_name).write_text(js)
 
