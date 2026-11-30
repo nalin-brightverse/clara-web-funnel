@@ -31,5 +31,5 @@ window.CLARA_CONFIG = Object.assign({
     routine: { headline: "A skincare routine *built around you.*", sub: "1-minute quiz, then a personal AM/PM glow plan. No 12-step routines, no random product buying." }
   },
 
-  funnelVersion: "web-2.1.0"
+  funnelVersion: "web-2.2.0"
 }, window.CLARA_CONFIG || {});

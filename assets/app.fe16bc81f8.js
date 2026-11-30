@@ -1,4 +1,4 @@
-/*! Rate My Skin web funnel web-2.1.0 */
+/*! Rate My Skin web funnel web-2.2.0 */
 (function () {
   "use strict";
   // ---------------------------------------------------------------------
@@ -83,12 +83,6 @@
     "Texture": "Smoother-looking skin starts with gentle, steady care.",
     "Dark spots": "Daily sun protection is the cornerstone for a more even look."
   };
-  // Prices/trial: fallbackPlans in rate-my-skin app/paywall/index.tsx (RevenueCat products below)
-  const PRICES = {
-    annual: { label: "Yearly Premium", price: 49.00, per: "year", productId: "com.ratemyskin.premium.yearly", pkg: "$rc_annual" },
-    weekly: { label: "Weekly Premium", price: 6.99, per: "week", productId: "com.ratemyskin.premium.weekly", pkg: "$rc_weekly" }
-  };
-  const TRIAL_DAYS = 3;
   const QUIZ = ["q-skin", "q-concerns", "q-age", "q-sens", "q-routine", "q-water", "q-goal"];
   const LOAD_ITEMS = ["Reading your skin type & focus areas", "Matching your lifestyle answers", "Mapping your 6 glow metrics", "Building your AM/PM glow plan"];
 
@@ -150,7 +144,7 @@
   }
   // Ordered funnel steps (step_index feeds the clara_funnel_conversion view)
   const STEP_INDEX = { landing_view: 0, quiz_start: 1, quiz_skin: 2, quiz_concerns: 3, quiz_age: 4, quiz_sens: 5, quiz_routine: 6, quiz_water: 7, quiz_goal: 8,
-    plan_view: 9, email_view: 10, lead_submitted: 11, paywall_view: 12, app_store_click: 13 };
+    plan_view: 9, email_view: 10, lead_submitted: 11, final_view: 12, app_store_click: 13 };
   function track(event, props) {
     props = props || {};
     const eventId = SESSION_ID.slice(0, 18) + "-" + event + "-" + Date.now().toString(36);
@@ -166,16 +160,13 @@
       case "landing_view": tt("ViewContent", content, eventId); fb("track", "ViewContent", { content_name: "Rate My Skin quiz", content_ids: ["clara_premium"], content_type: "product" }, eventId); break;
       case "quiz_start": tt("QuizStart", {}, eventId); fb("trackCustom", "QuizStart", {}, eventId); break;
       case "plan_view": tt("QuizComplete", {}, eventId); fb("trackCustom", "QuizComplete", {}, eventId); break;
-      case "paywall_view": tt("PaywallView", {}, eventId); fb("trackCustom", "PaywallView", {}, eventId); break;
+      case "final_view": tt("PlanReady", {}, eventId); fb("trackCustom", "PlanReady", {}, eventId); break;
       case "lead_submitted":
         tt("CompleteRegistration", content, eventId); tt("Lead", content, eventId + "-l");
         fb("track", "Lead", {}, eventId); fb("track", "CompleteRegistration", {}, eventId + "-r"); break;
-      case "app_store_click": {
-        const p = PRICES[state.plan] || PRICES.annual;
-        const v = { content_id: p.productId, content_type: "product", content_name: p.label, value: p.price, currency: "USD", quantity: 1 };
-        tt("ClickButton", { content_name: "start_free_trial" }, eventId + "-c"); tt("InitiateCheckout", v, eventId);
-        fb("track", "InitiateCheckout", { value: p.price, currency: "USD", content_ids: [p.productId], content_type: "product" }, eventId); break;
-      }
+      case "app_store_click":
+        tt("ClickButton", { content_name: "open_app_store" }, eventId + "-c"); tt("InitiateCheckout", content, eventId);
+        fb("track", "InitiateCheckout", { content_name: "Rate My Skin app", content_ids: ["clara_premium"], content_type: "product" }, eventId); break;
       default:
         if (event.indexOf("quiz_") === 0) { tt("QuizStep", { content_name: event }, eventId); fb("trackCustom", "QuizStep", { step: event }, eventId); }
     }
@@ -200,10 +191,10 @@
     set("pid", CFG.oneLinkPid || "web_funnel");
     set("c", ATTR.utm_campaign || "web_funnel");
     set("af_channel", ATTR.utm_source); set("af_adset", ATTR.utm_content); set("af_ad", ATTR.utm_term);
-    set("af_sub1", ATTR.ttclid); set("af_sub2", ATTR.fbclid); set("af_sub3", state.hook); set("af_sub4", SESSION_ID); set("af_sub5", state.plan);
+    set("af_sub1", ATTR.ttclid); set("af_sub2", ATTR.fbclid); set("af_sub3", state.hook); set("af_sub4", SESSION_ID);
     set("utm_source", ATTR.utm_source); set("utm_medium", ATTR.utm_medium); set("utm_campaign", ATTR.utm_campaign);
     set("utm_content", ATTR.utm_content); set("utm_term", ATTR.utm_term);
-    set("deep_link_value", "paywall");
+    set("deep_link_value", "scan");
     set("af_r", fallback);
     return u.toString();
   }
@@ -231,7 +222,7 @@
     screen: "landing",
     hook: pickHook(),
     answers: { skin: null, concerns: [], age: null, sens: null, routine: null, water: null, goal: null },
-    plan: "annual", email: "", emailError: false, saving: false, loadingStep: 0, events: []
+    email: "", emailError: false, saving: false, loadingStep: 0, events: []
   };
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
@@ -309,7 +300,7 @@
       '<main class="land">' +
       '<div class="land-copy"><h1 class="h1">' + h.headline + "</h1>" + (h.sub ? '<p class="sub">' + h.sub + "</p>" : "") + "</div>" +
       '<div class="scan-wrap">' + faceScan() + chip("Hydration", "c1", "#FFB38F") + chip("Texture", "c2", "#E7A6C8") + chip("Tone", "c3", "#FFD2BD") + chip("Glow Score ···", "c4", "#FFB38F") + "</div>" +
-      '<div class="stats">' + [["1 min", "Skin quiz"], ["AI", "Face scans"], [TRIAL_DAYS + " days", "Free trial"]].map(function (s) { return '<div class="stat glass"><b>' + s[0] + '</b><span class="mono">' + s[1] + "</span></div>"; }).join("") + "</div>" +
+      '<div class="stats">' + [["1 min", "Skin quiz"], ["AI", "Face scans"], ["AM/PM", "Glow plan"]].map(function (s) { return '<div class="stat glass"><b>' + s[0] + '</b><span class="mono">' + s[1] + "</span></div>"; }).join("") + "</div>" +
       "</main>" + cta("Take the skin quiz", "start", { fine: 'Cosmetic glow guidance, not medical advice · <a href="privacy.html">Privacy</a>' });
   }
 
@@ -387,41 +378,17 @@
       "</main>" + cta(state.saving ? "Saving…" : "Save my plan", "save-email", { disabled: state.saving });
   }
 
-  function paywall() {
-    const on = state.plan, A = PRICES.annual, W = PRICES.weekly;
-    const savePct = Math.floor((1 - A.price / (W.price * 52)) * 100);
-    const plan = function (id, title, line, price, badge) {
-      const sel = on === id;
-      return '<button class="plan' + (sel ? " is-on" : " glass") + '" type="button" data-act="plan" data-id="' + id + '" aria-pressed="' + sel + '">' + (badge ? '<span class="badge mono">' + badge + "</span>" : "") +
-        '<span class="radio">' + (sel ? TICK : "") + '</span><span class="plan-txt"><b>' + title + "</b><small>" + line + '</small></span><span class="plan-pr"><b>$' + price + '</b><small class="mono">/ week</small></span></button>';
-    };
-    return topBar({ back: true, mid: brand() }) + '<main class="scroll">' +
-      '<section class="card glass score">' + ring(72, 30, 6, 0.66, '<span class="lockbig">' + LOCK + "</span>", "glow") +
-      '<div><p class="mono kicker sm">Rate My Skin Premium</p><h3 class="big">Unlock your full skin report</h3><p class="sub sm">Glow Score, cosmetic skin age, full routine and progress tracking.</p></div>' +
-      '<div class="pv-bars">' + lockedBars([["Hydration"], ["Texture"], ["Tone"]]) + "</div></section>" +
-      '<div class="plans">' + plan("annual", "Yearly", TRIAL_DAYS + "-day free trial · $" + A.price.toFixed(0) + "/yr", (A.price / 52).toFixed(2), "Save " + savePct + "%") +
-      plan("weekly", "Weekly", TRIAL_DAYS + "-day free trial · billed weekly", W.price.toFixed(2)) + "</div>" +
-      '<div class="tl"><span class="mono hi">Today</span> $0 · full access <span class="tl-line"></span><span class="mono hi">Day ' + TRIAL_DAYS + "</span> trial ends</div>" +
-      '<div class="feats">' + ["Unlimited AI skin scans", "AM / PM routine", "Glow Score tracking", "Cancel anytime"].map(function (t) { return "<div><i></i>" + t + "</div>"; }).join("") + "</div>" +
-      '<div class="card glass note"><span class="note-ico">' + APPLE + '</span><div><b>Billed securely by Apple</b><p>You start the trial inside the Rate My Skin app with your Apple ID. Nothing is charged on this page. Cancel anytime in Settings › Apple ID › Subscriptions.</p></div></div>' +
-      '<div class="faq"><h3>Questions</h3>' +
-      '<details><summary>When will I be charged?</summary><p>Never on this page. You start the ' + TRIAL_DAYS + '-day free trial inside the Rate My Skin app, and Apple only bills when the trial ends if you keep it. Free trial is for eligible new subscribers.</p></details>' +
-      '<details><summary>Can I cancel anytime?</summary><p>Yes. Cancel at least 24 hours before renewal in Settings › Apple ID › Subscriptions and you won’t be charged again.</p></details>' +
-      '<details><summary>How do I get started?</summary><p>Tap the button below to open Rate My Skin on the App Store. Download it, start your free trial, then take your first selfie scan.</p></details>' +
-      '<details><summary>Is Rate My Skin a medical tool?</summary><p>No. Rate My Skin gives AI-generated cosmetic suggestions, not medical advice or diagnosis. For skin concerns, consult a qualified professional.</p></details></div>' +
-      '<p class="legal">Prices in USD. Apple shows the final price in your currency before you confirm. Rate My Skin is available on iPhone.</p>' +
-      "</main>" + cta("Start my " + TRIAL_DAYS + "-day free trial", "start-trial", { fine: "No charge today · then " + (on === "annual" ? "$49.00/year" : "$6.99/week") + " · Cancel anytime in App Store settings · <a href=\"privacy.html\">Privacy</a>" });
-  }
-
-  function handoff() {
+  function finalScreen() {
     const url = storeUrl();
     return topBar({ back: true, mid: brand() }) + '<main class="scroll center-top">' +
       ring(96, 40, 6, 1, '<span class="okbig">' + TICK + "</span>", "glow") +
-      '<h2 class="h2">Your plan is saved.<br><span class="grad">Opening the App Store…</span></h2>' +
-      '<p class="sub">Start your ' + TRIAL_DAYS + '-day free trial in the Rate My Skin app.</p>' +
-      '<div class="steps">' + ["Download Rate My Skin from the App Store", "Start your free trial in the app", "Take your first selfie scan"].map(function (t, i) { return '<div class="glass"><b class="mono">0' + (i + 1) + "</b>" + t + "</div>"; }).join("") + "</div>" +
-      "</main>" + '<div class="cta"><a class="store-btn" id="store-link" href="' + esc(url) + '" data-act="store-link">' + APPLE +
-      '<span><small>Download on the</small>App Store</span></a><p class="fine">iPhone · Rate My Skin: AI Skin Analyser</p></div>';
+      '<p class="mono kicker" style="margin-top:14px">// Plan ready</p>' +
+      '<h2 class="h2">Your glow plan is ready<br><span class="grad">in the Rate My Skin app</span></h2>' +
+      '<p class="sub">Open Rate My Skin on the App Store, take your first selfie scan and see your Glow Score and full AM / PM routine.</p>' +
+      '<div class="steps">' + ["Open Rate My Skin on the App Store", "Take your first selfie scan", "Follow your personal glow routine"].map(function (t, i) { return '<div class="glass"><b class="mono">0' + (i + 1) + "</b>" + t + "</div>"; }).join("") + "</div>" +
+      '<p class="disclaimer" style="text-align:center">AI-generated cosmetic suggestions, not medical advice. Results vary.</p>' +
+      "</main>" + '<div class="cta"><a class="btn store-cta" id="store-link" href="' + esc(url) + '" data-act="open-store">' + APPLE + "<span>Open in App Store</span></a>" +
+      '<p class="fine">iPhone · Rate My Skin: AI Skin Analyser · <a href="privacy.html">Privacy</a></p></div>';
   }
 
   // ---------------------------------------------------------------------
@@ -439,7 +406,7 @@
       "q-routine": function () { return stepFrame("Routine", "What does your routine look like today?", "", choiceList(ROUTINES, a.routine, "routine")); },
       "q-water": function () { return stepFrame("Hydration", "How much water do you drink daily?", "This helps personalise your plan.", choiceList(WATER, a.water, "water")); },
       "q-goal": function () { return stepFrame("Glow goal", "What are you building toward?", "Choose your main focus.", choiceList(GOALS, a.goal, "goal")); },
-      loading: loadingScreen, results: results, email: emailScreen, paywall: paywall, handoff: handoff
+      loading: loadingScreen, results: results, email: emailScreen, final: finalScreen
     };
     const root = document.getElementById("shell");
     const fresh = s !== lastScreen; lastScreen = s;
@@ -448,10 +415,10 @@
     const sc2 = root.querySelector(".scroll"); if (sc2) sc2.scrollTop = keep;
   }
 
-  const ORDER = ["landing"].concat(QUIZ, ["loading", "results", "email", "paywall", "handoff"]);
+  const ORDER = ["landing"].concat(QUIZ, ["loading", "results", "email", "final"]);
   function go(screen) {
     state.screen = screen;
-    const ev = { results: "plan_view", email: "email_view", paywall: "paywall_view" }[screen];
+    const ev = { results: "plan_view", email: "email_view", final: "final_view" }[screen];
     if (ev) track(ev);
     render();
     if (screen === "loading") startLoading();
@@ -461,7 +428,6 @@
   function back() {
     track("back", { step: state.screen });
     if (state.screen === "results") return go("q-goal");
-    if (state.screen === "handoff") return go("paywall");
     const i = ORDER.indexOf(state.screen);
     go(ORDER[Math.max(0, i - 1)]);
   }
@@ -485,14 +451,16 @@
     const ok = await Promise.race([sbInsert("clara_funnel_leads", row), timeout]);
     if (TT_ID && window.ttq) { const h = await sha256(email); if (h) try { window.ttq.identify({ email: h }); } catch (e) {} }
     track("lead_submitted", { email_domain: email.split("@")[1], stored: !!ok });
-    state.saving = false; go("paywall");
+    state.saving = false; go("final");
   }
-  function startTrial() {
-    track("app_store_click", { plan: state.plan, product: PRICES[state.plan].productId, onelink: !!String(CFG.oneLinkTemplateId || "").trim() });
-    go("handoff");
+  function openStore() {
+    if (state.opening) return; state.opening = true;
     const url = storeUrl();
-    setTimeout(function () { window.location.href = url; }, 900);
+    track("app_store_click", { onelink: !!String(CFG.oneLinkTemplateId || "").trim() });
+    // short delay so the pixel + Supabase beacons leave before the App Store takes over
+    setTimeout(function () { state.opening = false; window.location.href = url; }, 300);
   }
+
 
   const shell = document.getElementById("shell");
   shell.addEventListener("submit", function (e) { e.preventDefault(); if (!state.saving) saveEmail(); });
@@ -517,9 +485,7 @@
       case "concerns-next": track("quiz_concerns", { answer: state.answers.concerns.join(",") }); go("q-age"); break;
       case "to-email": go("email"); break;
       case "save-email": if (!state.saving) saveEmail(); break;
-      case "plan": state.plan = el.dataset.id; track("plan_select", { step: "paywall", plan: state.plan }); render(); break;
-      case "start-trial": startTrial(); break;
-      case "store-link": track("store_link_tap", { step: "handoff" }); break;
+      case "open-store": e.preventDefault(); openStore(); break;
     }
   });
   shell.addEventListener("input", function (e) {

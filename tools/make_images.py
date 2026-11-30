@@ -30,7 +30,7 @@ with sync_playwright() as p:
 <div style="position:absolute;left:72px;top:178px;width:640px"><div class="mono" style="font-size:18px;color:#FFB38F">// AI skin scan</div>
 <div style="font-size:66px;line-height:1.05;font-weight:700;letter-spacing:-.03em;margin-top:18px">Look 5 years younger in <span class="grad">{days} days</span></div>
 <div style="font-size:23px;line-height:1.45;color:#B79A93;margin-top:20px;width:560px">Your personalised glow routine, tracked by AI skin scans. Results vary.</div></div>
-<div class="mono" style="position:absolute;left:72px;bottom:54px;font-size:15px;color:#FFB38F">1-min skin quiz · 3-day free trial · iPhone</div>
+<div class="mono" style="position:absolute;left:72px;bottom:54px;font-size:15px;color:#FFB38F">1-min skin quiz · AI face scans · iPhone</div>
 <div style="position:absolute;right:40px;top:40px;width:520px;height:550px;display:flex;align-items:center;justify-content:center">{scan.replace('class="scan"', 'class="scan" style="height:540px;max-height:none;max-width:none"')}</div></div>'''
     og = og.replace('class="scanbar"', 'class="scanbar" style="animation:none;transform:translateY(-20px)"')
     shot(og, 1200, 630, "og-image.png")

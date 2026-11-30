@@ -12,7 +12,7 @@ a = ap.parse_args(); os.makedirs(a.shots, exist_ok=True)
 camp = "qa_test_" + str(int(time.time()))
 q = f"utm_source=qa_test&utm_medium=paid&utm_campaign={camp}&utm_content=adset1&utm_term=ad9&ttclid=TTCLID_QA123&fbclid=FBCLID_QA456" + (f"&hook={a.hook}" if a.hook else "")
 url = a.base + ("&" if "?" in a.base else "?") + q
-res = {"campaign": camp, "viewport": "1280x800" if a.desktop else "390x844", "supabase": [], "console_errors": [], "page_errors": [], "bad_responses": [], "failed_requests": []}
+res = {"price_hits": [], "campaign": camp, "viewport": "1280x800" if a.desktop else "390x844", "supabase": [], "console_errors": [], "page_errors": [], "bad_responses": [], "failed_requests": []}
 P0 = lambda n: f"{a.shots}/{a.prefix}{n}.png"
 res["clara_hits"] = []
 BRAND_JS = "() => [document.title, document.body.innerText, ...[...document.querySelectorAll('meta[content]')].map(m => m.content), ...[...document.querySelectorAll('[alt],[aria-label],[title]')].map(e => (e.getAttribute('alt')||'') + (e.getAttribute('aria-label')||'') + (e.getAttribute('title')||''))].join('\\n')"
@@ -35,6 +35,9 @@ with sync_playwright() as p:
     def P(n, page=None):
         t = (page or pg).evaluate(BRAND_JS)
         t = t.replace("clara-web-funnel", "")  # repo URL path is intentionally unchanged
+        import re as _re
+        for m in _re.findall(r"\$\s?\d|\d+(?:\.\d+)?\s?(?:USD|/yr|/wk)|free trial|\btrial\b|save \d+%|per week|/ week", t, _re.I):
+            res.setdefault("price_hits", []).append([n, m])
         if "clara" in t.lower(): res["clara_hits"].append([n, [l for l in t.split("\n") if "clara" in l.lower()][:5]])
         return P0(n)
     pg.goto(url, wait_until="networkidle"); pg.wait_for_timeout(500)
@@ -57,15 +60,14 @@ with sync_playwright() as p:
     pg.fill("input[type=email]", f"qa+{camp}@example.com"); pg.wait_for_timeout(300)
     pg.screenshot(path=P("email"))
     pg.click("[data-act=save-email]")
-    pg.wait_for_selector("[data-act=start-trial]", timeout=8000); pg.wait_for_timeout(500)
-    res["paywall_text_has_reminder"] = "eminder" in pg.inner_text("#shell")
-    pg.screenshot(path=P("paywall"))
-    pg.click("[data-act=start-trial]")
-    pg.wait_for_selector("#store-link"); pg.wait_for_timeout(450)
+    pg.wait_for_selector("[data-act=open-store]", timeout=8000); pg.wait_for_timeout(500)
     res["cta_href"] = pg.get_attribute("#store-link", "href")
+    res["cta_label"] = pg.inner_text("#store-link")
     res["state_events"] = [e["name"] for e in pg.evaluate("window.__claraFunnel.getState()")["events"]]
     res["session_id"] = pg.evaluate("window.__claraFunnel.sessionId"); res["version"] = pg.evaluate("window.__claraFunnel.version")
-    pg.screenshot(path=P("app-store-cta"))
+    pg.screenshot(path=P("final-cta"))
+    res["state_events"].append("(tap)")
+    pg.click("[data-act=open-store]")
     time.sleep(1.5)
     res["navigated_to"] = nav
     # privacy page

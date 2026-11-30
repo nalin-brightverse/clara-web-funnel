@@ -56,7 +56,7 @@
   }
   // Ordered funnel steps (step_index feeds the clara_funnel_conversion view)
   const STEP_INDEX = { landing_view: 0, quiz_start: 1, quiz_skin: 2, quiz_concerns: 3, quiz_age: 4, quiz_sens: 5, quiz_routine: 6, quiz_water: 7, quiz_goal: 8,
-    plan_view: 9, email_view: 10, lead_submitted: 11, paywall_view: 12, app_store_click: 13 };
+    plan_view: 9, email_view: 10, lead_submitted: 11, final_view: 12, app_store_click: 13 };
   function track(event, props) {
     props = props || {};
     const eventId = SESSION_ID.slice(0, 18) + "-" + event + "-" + Date.now().toString(36);
@@ -72,16 +72,13 @@
       case "landing_view": tt("ViewContent", content, eventId); fb("track", "ViewContent", { content_name: "Rate My Skin quiz", content_ids: ["clara_premium"], content_type: "product" }, eventId); break;
       case "quiz_start": tt("QuizStart", {}, eventId); fb("trackCustom", "QuizStart", {}, eventId); break;
       case "plan_view": tt("QuizComplete", {}, eventId); fb("trackCustom", "QuizComplete", {}, eventId); break;
-      case "paywall_view": tt("PaywallView", {}, eventId); fb("trackCustom", "PaywallView", {}, eventId); break;
+      case "final_view": tt("PlanReady", {}, eventId); fb("trackCustom", "PlanReady", {}, eventId); break;
       case "lead_submitted":
         tt("CompleteRegistration", content, eventId); tt("Lead", content, eventId + "-l");
         fb("track", "Lead", {}, eventId); fb("track", "CompleteRegistration", {}, eventId + "-r"); break;
-      case "app_store_click": {
-        const p = PRICES[state.plan] || PRICES.annual;
-        const v = { content_id: p.productId, content_type: "product", content_name: p.label, value: p.price, currency: "USD", quantity: 1 };
-        tt("ClickButton", { content_name: "start_free_trial" }, eventId + "-c"); tt("InitiateCheckout", v, eventId);
-        fb("track", "InitiateCheckout", { value: p.price, currency: "USD", content_ids: [p.productId], content_type: "product" }, eventId); break;
-      }
+      case "app_store_click":
+        tt("ClickButton", { content_name: "open_app_store" }, eventId + "-c"); tt("InitiateCheckout", content, eventId);
+        fb("track", "InitiateCheckout", { content_name: "Rate My Skin app", content_ids: ["clara_premium"], content_type: "product" }, eventId); break;
       default:
         if (event.indexOf("quiz_") === 0) { tt("QuizStep", { content_name: event }, eventId); fb("trackCustom", "QuizStep", { step: event }, eventId); }
     }
@@ -106,10 +103,10 @@
     set("pid", CFG.oneLinkPid || "web_funnel");
     set("c", ATTR.utm_campaign || "web_funnel");
     set("af_channel", ATTR.utm_source); set("af_adset", ATTR.utm_content); set("af_ad", ATTR.utm_term);
-    set("af_sub1", ATTR.ttclid); set("af_sub2", ATTR.fbclid); set("af_sub3", state.hook); set("af_sub4", SESSION_ID); set("af_sub5", state.plan);
+    set("af_sub1", ATTR.ttclid); set("af_sub2", ATTR.fbclid); set("af_sub3", state.hook); set("af_sub4", SESSION_ID);
     set("utm_source", ATTR.utm_source); set("utm_medium", ATTR.utm_medium); set("utm_campaign", ATTR.utm_campaign);
     set("utm_content", ATTR.utm_content); set("utm_term", ATTR.utm_term);
-    set("deep_link_value", "paywall");
+    set("deep_link_value", "scan");
     set("af_r", fallback);
     return u.toString();
   }
@@ -137,6 +134,6 @@
     screen: "landing",
     hook: pickHook(),
     answers: { skin: null, concerns: [], age: null, sens: null, routine: null, water: null, goal: null },
-    plan: "annual", email: "", emailError: false, saving: false, loadingStep: 0, events: []
+    email: "", emailError: false, saving: false, loadingStep: 0, events: []
   };
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }

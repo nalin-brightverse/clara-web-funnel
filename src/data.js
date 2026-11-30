@@ -80,11 +80,5 @@
     "Texture": "Smoother-looking skin starts with gentle, steady care.",
     "Dark spots": "Daily sun protection is the cornerstone for a more even look."
   };
-  // Prices/trial: fallbackPlans in rate-my-skin app/paywall/index.tsx (RevenueCat products below)
-  const PRICES = {
-    annual: { label: "Yearly Premium", price: 49.00, per: "year", productId: "com.ratemyskin.premium.yearly", pkg: "$rc_annual" },
-    weekly: { label: "Weekly Premium", price: 6.99, per: "week", productId: "com.ratemyskin.premium.weekly", pkg: "$rc_weekly" }
-  };
-  const TRIAL_DAYS = 3;
   const QUIZ = ["q-skin", "q-concerns", "q-age", "q-sens", "q-routine", "q-water", "q-goal"];
   const LOAD_ITEMS = ["Reading your skin type & focus areas", "Matching your lifestyle answers", "Mapping your 6 glow metrics", "Building your AM/PM glow plan"];

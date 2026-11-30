@@ -1,16 +1,16 @@
-# Rate My Skin web-to-app funnel · Dark Glow (web-2.1.0)
+# Rate My Skin web-to-app funnel · Dark Glow (web-2.2.0)
 
 Public brand: **Rate My Skin**. Internal identifiers (repo name, `window.CLARA_CONFIG`, Supabase `clara_funnel_*` tables) keep the old codename.
 
 Live: https://nalin-brightverse.github.io/clara-web-funnel/
 
-Static, dependency-free funnel (GitHub Pages) for Rate My Skin (iOS app id 6769718922). Landing → 7-question skin quiz → "building your plan" analysis → plan preview (scores locked until the in-app selfie scan) → email capture (stored) → paywall with the iOS prices ($49.00/yr, $6.99/wk, 3-day free trial) → App Store / AppsFlyer OneLink hand-off. Nothing is charged on the web; the trial starts in the app and Apple bills it.
+Static, dependency-free funnel (GitHub Pages) for Rate My Skin (iOS app id 6769718922). Landing → 7-question skin quiz → "building your plan" analysis → plan preview (scores locked until the in-app selfie scan) → email capture (stored) → final "plan ready" screen with one **Open in App Store** button (AppsFlyer OneLink when configured, otherwise the plain App Store URL). No paywall, prices or checkout on the web.
 
 ## Project layout
 
 ```
 src/config.js      window.CLARA_CONFIG (pixels, OneLink, Supabase, hooks): the file you edit
-src/data.js        icons, quiz content, prices
+src/data.js        icons, quiz content
 src/tracking.js    attribution, pixels, Supabase logging, OneLink URL, hooks, state
 src/ui.js          screens, navigation, handlers
 src/styles.css     Dark Glow theme (shared with privacy.html)
@@ -45,8 +45,6 @@ Workflow: edit `src/`, run `python3 build.py`, commit and push. Assets are conte
 | `hookDays` / `hooks` / `defaultHook` | headline copy per hook (see above) | |
 | `appleProviderToken` | optional App Store Connect provider token (`pt`) | no `pt`/`ct` campaign params on the App Store link |
 
-Prices are the app's paywall fallbacks ($49.00/yr, $6.99/wk, 3-day trial). Update `PRICES` in `index.html` if App Store Connect differs.
-
 ## Events
 
 | Funnel step (`step_index`) | First-party event | TikTok | Meta |
@@ -57,8 +55,8 @@ Prices are the app's paywall fallbacks ($49.00/yr, $6.99/wk, 3-day trial). Updat
 | 9 plan preview | `plan_view` | `QuizComplete` | `QuizComplete` |
 | 10 email screen | `email_view` | – | – |
 | 11 email saved | `lead_submitted` | `CompleteRegistration`, `Lead` (+ hashed email via `ttq.identify`) | `Lead`, `CompleteRegistration` |
-| 12 paywall | `paywall_view` | `PaywallView` | `PaywallView` |
-| 13 CTA tap | `app_store_click` | `ClickButton`, `InitiateCheckout` (value = plan price, USD) | `InitiateCheckout` |
+| 12 final "plan ready" screen | `final_view` | `PlanReady` (custom) | `PlanReady` (custom) |
+| 13 Open in App Store tap (conversion) | `app_store_click` | `ClickButton`, `InitiateCheckout` | `InitiateCheckout` |
 
 Every pixel event carries an `event_id` (also stored in `props.event_id`) so a future server-side Events API / CAPI can deduplicate.
 
@@ -68,7 +66,7 @@ Every pixel event carries an `event_id` (also stored in `props.event_id`) so a f
 
 ```
 https://clara.onelink.me/<tpl>?pid=web_funnel&c=<utm_campaign>&af_channel=<utm_source>&af_adset=<utm_content>&af_ad=<utm_term>
-  &af_sub1=<ttclid>&af_sub2=<fbclid>&af_sub3=<hook>&af_sub4=<session_id>&af_sub5=<plan>&utm_*=...&deep_link_value=paywall
+  &af_sub1=<ttclid>&af_sub2=<fbclid>&af_sub3=<hook>&af_sub4=<session_id>&utm_*=...&deep_link_value=scan
   &af_r=https://apps.apple.com/app/id6769718922
 ```
 
